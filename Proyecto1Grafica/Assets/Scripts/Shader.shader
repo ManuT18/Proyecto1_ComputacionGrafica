@@ -1,4 +1,4 @@
-Shader "primerShader"
+Shader "Shader"
 {
 
     SubShader

@@ -4,29 +4,40 @@ using UnityEngine;
 
 public class SceneManager : MonoBehaviour
 {
+    // ParedFrente
+    private GameObject paredFrente;
+    private Vector3[] verticesParedFrente;
+    private int[] triangulosParedFrente;
 
-    private GameObject triangulo;
+    // Piso
+    private GameObject piso;
+    private Vector3[] verticesPiso;
+    private int[] triangulosPiso;
 
-    private Vector3[] vertices;
-    private int[] triangles;
     private GameObject miCamara;
-    private Color[] colores;
+    private Color[] coloresParedFrente;
+    private Color[] coloresPiso;
 
     // Start is called before the first frame update
     void Start()
     {
-        CreateModel();
+        ParedFrente();
+        paredFrente = new GameObject();
+        paredFrente.AddComponent<MeshFilter>();
+        paredFrente.GetComponent<MeshFilter>().mesh = new Mesh();
+        paredFrente.AddComponent<MeshRenderer>();
+        UpdateMeshPared(paredFrente);
+        CreateMaterial(paredFrente);
 
-        triangulo = new GameObject();
+        Piso();
+        piso = new GameObject();
+        piso.AddComponent<MeshFilter>();
+        piso.GetComponent<MeshFilter>().mesh = new Mesh();
+        piso.AddComponent<MeshRenderer>();
+        UpdateMeshPiso(piso);
+        CreateMaterial(piso);
 
-        triangulo.AddComponent<MeshFilter>();
-        triangulo.GetComponent<MeshFilter>().mesh = new Mesh();
-        triangulo.AddComponent<MeshRenderer>();
 
-        UpdateMesh(triangulo);
-        CreateMaterial(triangulo);
-
-        
         CreateCamera();
     }
 
@@ -36,24 +47,72 @@ public class SceneManager : MonoBehaviour
         
     }
 
-    private void CreateModel()
+    private void ParedFrente()
     {
 
-        vertices = new Vector3[] {
+        verticesParedFrente = new Vector3[] {
             new Vector3(0,0,0), //v0
-            new Vector3(0,0,1), //v1
-            new Vector3(1,0,0), //v2      
+            new Vector3(0,3,0), //v1
+            new Vector3(4.5f,0,0), //v2
+            new Vector3(4.5f,3,0), //v3
+            new Vector3(4.5f,2,0), //v4
+            new Vector3(6,2,0), //v5
+            new Vector3(6,3,0), //v6
+            new Vector3(5.5f,0,0), //v7
+            new Vector3(5.5f,2,0), //v8
+            new Vector3(6,0,0), //v9
+
         };
 
-        triangles = new int[] {
-            0,1,2
+        triangulosParedFrente = new int[] {
+            
+            0,1,2,
+            2,1,3,
+            4,3,5,
+            5,3,6,
+            7,8,9,
+            9,8,5
+            
         };
 
-        colores = new Color[]
+        coloresParedFrente = new Color[]
         {
-            new Color(1, 0.92f, 0.016f, 1),
-            new Color(1, 0.92f, 0.016f, 1),
-            new Color(1, 0.92f, 0.016f, 1)
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1)
+        };
+    }
+    private void Piso()
+    {
+
+        verticesPiso = new Vector3[] {
+            new Vector3(0,0,0), //v0
+            new Vector3(0,0,10), //v1
+            new Vector3(6,0,0), //v2
+            new Vector3(6,0,10) //v3
+
+        };
+
+        triangulosPiso = new int[] {
+
+            0,1,2,
+            2,1,3
+
+        };
+
+        coloresPiso = new Color[]
+        {
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1)
         };
     }
     private void CreateCamera()
@@ -61,25 +120,31 @@ public class SceneManager : MonoBehaviour
 
         miCamara = new GameObject();
         miCamara.AddComponent<Camera>();
-        miCamara.transform.position = new Vector3(0, 8, 2);
-        miCamara.transform.rotation = Quaternion.Euler(90, 0, 0);
+        miCamara.transform.position = new Vector3(3, 1.5f, -5);
+        //miCamara.transform.rotation = Quaternion.Euler(0, 0, 0);
 
         miCamara.GetComponent<Camera>().clearFlags = CameraClearFlags.SolidColor;
         miCamara.GetComponent<Camera>().backgroundColor = Color.black;
     }
-
-    private void UpdateMesh(GameObject triangulo)
+    private void UpdateMeshPared(GameObject obj)
     {
 
-        triangulo.GetComponent<MeshFilter>().mesh.vertices = vertices;
-        triangulo.GetComponent<MeshFilter>().mesh.triangles = triangles;
-        triangulo.GetComponent<MeshFilter>().mesh.colors = colores;
+        obj.GetComponent<MeshFilter>().mesh.vertices = verticesParedFrente;
+        obj.GetComponent<MeshFilter>().mesh.triangles = triangulosParedFrente;
+        obj.GetComponent<MeshFilter>().mesh.colors = coloresParedFrente;
     }
-    private void CreateMaterial(GameObject triangulo)
+    private void UpdateMeshPiso(GameObject obj)
     {
 
-        Material miMaterial = new Material(Shader.Find("primerShader"));
-        triangulo.GetComponent<MeshRenderer>().material = miMaterial;
+        obj.GetComponent<MeshFilter>().mesh.vertices = verticesPiso;
+        obj.GetComponent<MeshFilter>().mesh.triangles = triangulosPiso;
+        obj.GetComponent<MeshFilter>().mesh.colors = coloresPiso;
+    }
+    private void CreateMaterial(GameObject obj)
+    {
+
+        Material miMaterial = new Material(Shader.Find("Shader"));
+        obj.GetComponent<MeshRenderer>().material = miMaterial;
 
     }
 }
