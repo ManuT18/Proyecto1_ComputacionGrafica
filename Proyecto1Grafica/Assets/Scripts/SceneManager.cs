@@ -29,14 +29,25 @@ public class SceneManager : MonoBehaviour
     // Techo
     private GameObject techo;
 
+    // Camaras
     private GameObject camara;
+    private GameObject camaraOrbital;
+
+    // Colores
     private Color[] coloresParedFrente;
     private Color[] coloresParedFondo;
     private Color[] coloresParedLateral;
     private Color[] coloresPiso;
-    
 
-    // Start is called before the first frame update
+    // Rotacion y movimiento de la camara
+    private float speedH = 1.0f;
+    private float speedV = 1.0f;
+    private float yaw = 0.0f;
+    private float pitch = 0.0f;
+    private float movimientoHorizontal, movimientoVertical;
+    private float velocidad = 6.0f;
+    private Vector3 centro = new Vector3(4.0f, 0.0f, 6.0f); // Centro de la escena a la cual la camara orbitara
+
     void Start()
     {
         ParedFrente();
@@ -108,51 +119,112 @@ public class SceneManager : MonoBehaviour
         techo.transform.position = new Vector3(8,3.5f,0);
 
         CreateCamera();
+        CreateOrbitalCamera();
     }
 
-    // Update is called once per frame
     void Update()
     {
-        // Mueve la cámara horizontalmente con el mouse
-        float mouseX = Input.GetAxis("Mouse X") * 1.2f;
-        camara.transform.Rotate(Vector3.up, mouseX, Space.World);
-    
-        // Mueve la cámara verticalmente con el mouse
-        //float mouseY = Input.GetAxis("Mouse Y") * 0.6f;
-        //camara.transform.Rotate(Vector3.left, mouseY, Space.World);
+        // Movimiento de la camara principal con teclado
+        if (camara.activeSelf)
+        {
+            movimientoHorizontal = Input.GetAxis("Horizontal");
+            movimientoVertical = Input.GetAxis("Vertical");
+
+            Vector3 movimiento = new Vector3(movimientoHorizontal, 0.0f, movimientoVertical);
+            movimiento = camara.transform.TransformDirection(movimiento);
+            movimiento[1] = 0.0f; //Luego de la transformacion con respecto al mundo, vuelvo a setear el eje Y en 0 para que la camara este siempre al mismo nivel
+            camara.transform.position += movimiento * velocidad * Time.deltaTime;
+        }
+
+        // Rotacion de la camara principal manteniendo el click izquierdo apretado
+        if (camara.activeSelf && Input.GetKey(KeyCode.Mouse0))
+        {
+            yaw += speedH * Input.GetAxis("Mouse X");
+            pitch -= speedV * Input.GetAxis("Mouse Y");
+
+            // Limito el rango de la rotacion vertical
+            pitch = Mathf.Clamp(pitch, -90f, 90f);
+
+            camara.transform.eulerAngles = new Vector3(pitch, yaw, 0.0f);
+        }
+
+        // Rotacion de la camara orbital con teclas Q y E
+        if (camaraOrbital.activeSelf && Input.GetKey(KeyCode.E))
+        {
+            camaraOrbital.transform.RotateAround(centro, -Vector3.up, 2.0f);
+            camaraOrbital.transform.rotation = Quaternion.LookRotation(centro - camaraOrbital.transform.position);
+        }
+
+        if (camaraOrbital.activeSelf && Input.GetKey(KeyCode.Q))
+        {
+            camaraOrbital.transform.RotateAround(centro, Vector3.up, 2.0f);
+            camaraOrbital.transform.rotation = Quaternion.LookRotation(centro - camaraOrbital.transform.position);
+        }
+
+        // Activar y desactivar techo
+        if (Input.GetKey(KeyCode.T))
+        {
+            ocultarTecho(techo.activeSelf);
+        }
+
+        // Activar y desactivar paredes
+        if (Input.GetKey(KeyCode.P))
+        {
+            ocultarParedes(paredFrenteA.activeSelf);
+        }
+
+        // Cambiar de camara principal a orbital y viceversa
+        if (Input.GetKey(KeyCode.C))
+        {
+            cambiarCamara(camara.activeSelf);
+        }
     }
 
-    void LateUpdate()
+    private void ocultarTecho(bool visible)
     {
-        //Mueve la camara hacia adelante si el usuario presiona la tecla "W"
-        if (Input.GetKey(KeyCode.W))
+        if (visible)
+            techo.SetActive(false);
+        else
+            techo.SetActive(true);
+    }
+
+    private void ocultarParedes(bool visibles)
+    {
+        if (visibles)
         {
-            camara.transform.Translate(Vector3.forward * 0.2f);
+            paredFrenteA.SetActive(false);
+            paredFrenteB.SetActive(false);
+            paredFondo.SetActive(false);
+            paredLateralA.SetActive(false);
+            paredLateralB.SetActive(false);
+        }
+        else
+        {
+            paredFrenteA.SetActive(true);
+            paredFrenteB.SetActive(true);
+            paredFondo.SetActive(true);
+            paredLateralA.SetActive(true);
+            paredLateralB.SetActive(true);
+        }
+    }
+
+    private void cambiarCamara(bool camaraPrincipal)
+    {
+        if (camaraPrincipal)
+        {
+            camara.SetActive(false);
+            camaraOrbital.SetActive(true);
+        }
+        else
+        {
+            camara.SetActive(true);
+            camaraOrbital.SetActive(false);
         }
 
-        //Mueve la camara hacia atras si el usuario presiona la tecla "S"
-        if (Input.GetKey(KeyCode.S))
-        {
-            camara.transform.Translate(Vector3.back * 0.2f);
-        }
-
-        //Mueve la camara hacia la derecha si el usuario presiona la tecla "D"
-        if (Input.GetKey(KeyCode.D))
-        {
-            camara.transform.Translate(Vector3.right * 0.2f);
-        }
-
-        //Mueve la camara hacia la izquierda si el usuario presiona la tecla "A"
-        if (Input.GetKey(KeyCode.A))
-        {
-            camara.transform.Translate(Vector3.left * 0.2f);
-        }
-        
     }
 
     private void ParedFrente()
     {
-
         verticesParedFrente = new Vector3[] 
         {
             new Vector3(0,0,0), //v0
@@ -194,7 +266,6 @@ public class SceneManager : MonoBehaviour
 
     private void ParedFondo()
     {
-
         verticesParedFondo = new Vector3[] 
         {
             new Vector3(0,0,0), //v0
@@ -220,7 +291,6 @@ public class SceneManager : MonoBehaviour
 
     private void ParedLateral()
     {
-
         verticesParedLateral = new Vector3[] 
         {
             new Vector3(0,0,0), //v0
@@ -246,7 +316,6 @@ public class SceneManager : MonoBehaviour
 
     private void Piso()
     {
-
         verticesPiso = new Vector3[] 
         {
             new Vector3(0,0,0), //v0
@@ -272,7 +341,6 @@ public class SceneManager : MonoBehaviour
 
     private void CreateCamera()
     {
-
         camara = new GameObject();
         camara.name = "Camara";
         camara.AddComponent<Camera>();
@@ -282,9 +350,23 @@ public class SceneManager : MonoBehaviour
         camara.GetComponent<Camera>().backgroundColor = Color.black;
     }
 
+    private void CreateOrbitalCamera()
+    {
+        camaraOrbital = new GameObject();
+        camaraOrbital.name = "Camara Orbital";
+        camaraOrbital.AddComponent<Camera>();
+        camaraOrbital.transform.position = new Vector3(4, 8f, -8);
+        camaraOrbital.transform.rotation = Quaternion.Euler(35,0,0);
+        camaraOrbital.transform.rotation = Quaternion.LookRotation(centro - camaraOrbital.transform.position);
+
+        camaraOrbital.GetComponent<Camera>().clearFlags = CameraClearFlags.SolidColor;
+        camaraOrbital.GetComponent<Camera>().backgroundColor = Color.black;
+
+        camaraOrbital.SetActive(false);
+    }
+
     private void UpdateMeshParedFrente(GameObject obj)
     {
-
         obj.GetComponent<MeshFilter>().mesh.vertices = verticesParedFrente;
         obj.GetComponent<MeshFilter>().mesh.triangles = triangulosParedFrente;
         obj.GetComponent<MeshFilter>().mesh.colors = coloresParedFrente;
@@ -292,7 +374,6 @@ public class SceneManager : MonoBehaviour
 
     private void UpdateMeshParedFondo(GameObject obj)
     {
-
         obj.GetComponent<MeshFilter>().mesh.vertices = verticesParedFondo;
         obj.GetComponent<MeshFilter>().mesh.triangles = triangulosParedFondo;
         obj.GetComponent<MeshFilter>().mesh.colors = coloresParedFondo;
@@ -300,7 +381,6 @@ public class SceneManager : MonoBehaviour
 
     private void UpdateMeshParedLateral(GameObject obj)
     {
-
         obj.GetComponent<MeshFilter>().mesh.vertices = verticesParedLateral;
         obj.GetComponent<MeshFilter>().mesh.triangles = triangulosParedLateral;
         obj.GetComponent<MeshFilter>().mesh.colors = coloresParedLateral;
@@ -308,7 +388,6 @@ public class SceneManager : MonoBehaviour
 
     private void UpdateMeshPiso(GameObject obj)
     {
-
         obj.GetComponent<MeshFilter>().mesh.vertices = verticesPiso;
         obj.GetComponent<MeshFilter>().mesh.triangles = triangulosPiso;
         obj.GetComponent<MeshFilter>().mesh.colors = coloresPiso;
@@ -316,9 +395,7 @@ public class SceneManager : MonoBehaviour
 
     private void CreateMaterial(GameObject obj)
     {
-
         Material miMaterial = new Material(Shader.Find("Shader"));
         obj.GetComponent<MeshRenderer>().material = miMaterial;
-
     }
 }
