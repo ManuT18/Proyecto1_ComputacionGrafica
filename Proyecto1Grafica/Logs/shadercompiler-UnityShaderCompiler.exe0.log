@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 Base path: 'C:/Program Files/Unity/Hub/Editor/2021.3.19f1/Editor/Data', plugins path 'C:/Program Files/Unity/Hub/Editor/2021.3.19f1/Editor/Data/PlaybackEngines'
+=======
+Base path: 'C:/Program Files/Unity 2021.3.19f1/Editor/Data', plugins path 'C:/Program Files/Unity 2021.3.19f1/Editor/Data/PlaybackEngines'
+>>>>>>> f34ab800ca7e8be4c4bb660e667c88734a88d29b
 Cmd: initializeCompiler
 
 Cmd: preprocess

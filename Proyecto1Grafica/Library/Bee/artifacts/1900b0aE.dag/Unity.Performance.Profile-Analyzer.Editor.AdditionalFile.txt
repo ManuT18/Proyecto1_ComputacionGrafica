@@ -1,1 +1,5 @@
+<<<<<<< HEAD
 C:\Users\facub\Documents\ComputacionGrafica\proyecto-1-tauro-bernardini\Proyecto1Grafica
+=======
+C:\Users\Manu\Documents\2023\Comp. Grafica\Proyectos\proyecto-1-tauro-bernardini\Proyecto1Grafica
+>>>>>>> f34ab800ca7e8be4c4bb660e667c88734a88d29b
