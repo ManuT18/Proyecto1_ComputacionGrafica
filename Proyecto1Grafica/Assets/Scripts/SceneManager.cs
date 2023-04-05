@@ -162,19 +162,19 @@ public class SceneManager : MonoBehaviour
         }
 
         // Activar y desactivar techo
-        if (Input.GetKey(KeyCode.T))
+        if (Input.GetKeyDown(KeyCode.T))
         {
             ocultarTecho(techo.activeSelf);
         }
 
         // Activar y desactivar paredes
-        if (Input.GetKey(KeyCode.P))
+        if (Input.GetKeyDown(KeyCode.P))
         {
             ocultarParedes(paredFrenteA.activeSelf);
         }
 
         // Cambiar de camara principal a orbital y viceversa
-        if (Input.GetKey(KeyCode.C))
+        if (Input.GetKeyDown(KeyCode.C))
         {
             cambiarCamara(camara.activeSelf);
         }
@@ -251,15 +251,15 @@ public class SceneManager : MonoBehaviour
 
         coloresParedFrente = new Color[]
         {
+            new Color(1, 0, 0, 1),
             new Color(0.5f, 0.5f, 0.5f, 1),
             new Color(0.5f, 0.5f, 0.5f, 1),
             new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(1, 0, 0, 1),
             new Color(0.5f, 0.5f, 0.5f, 1),
             new Color(0.5f, 0.5f, 0.5f, 1),
             new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(1, 0, 0, 1),
             new Color(0.5f, 0.5f, 0.5f, 1)
         };
     }
@@ -282,10 +282,10 @@ public class SceneManager : MonoBehaviour
 
         coloresParedFondo = new Color[]
         {
-            new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(1, 0.92f, 0.016f, 1),
+            new Color(1, 0.92f, 0.016f, 1),
+            new Color(1, 0.92f, 0.016f, 1),
+            new Color(1, 0.92f, 0.016f, 1),
         };
     }
 
@@ -307,10 +307,10 @@ public class SceneManager : MonoBehaviour
 
         coloresParedLateral = new Color[]
         {
-            new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1),
+            new Color(0, 0, 0, 1),
+            new Color(0, 1, 1, 1),
+            new Color(0, 0, 0, 1),
+            new Color(0, 1, 1, 1),
         };
     }
 
@@ -332,10 +332,10 @@ public class SceneManager : MonoBehaviour
 
         coloresPiso = new Color[]
         {
-            new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(0.5f, 0.5f, 0.5f, 1)
+            new Color(0, 0, 1, 1),
+            new Color(0, 0, 1, 1),
+            new Color(0, 0, 1, 1),
+            new Color(0, 0, 1, 1)
         };
     }
 
