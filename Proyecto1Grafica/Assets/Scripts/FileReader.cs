@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using UnityEngine;
 
@@ -27,6 +28,7 @@ public class FileReader : MonoBehaviour
         objeto.GetComponent<MeshFilter>().mesh = new Mesh();
         objeto.AddComponent<MeshRenderer>();
         UpdateMesh(objeto);
+        CreateMaterial(objeto);
 
         Debug.Log(fileData);
     }
@@ -59,37 +61,42 @@ public class FileReader : MonoBehaviour
         Debug.Log("Cantidad total de vertices: " + cantVertices);
 
         // Guardo los vertices y las caras en los arreglos
-        for (int i = 0; i < cantVertices; i++)
+        for (int i = 0; i < lines.Length; i++)
         {
             if (lines[i].StartsWith("v ")) //Vertices
             {
                 string[] coordenadas = lines[i].Split(' ');
-                float x = float.Parse(coordenadas[1]);
-                float y = float.Parse(coordenadas[2]);
-                float z = float.Parse(coordenadas[3]);
+                float x = float.Parse(coordenadas[1], CultureInfo.InvariantCulture);
+                float y = float.Parse(coordenadas[2], CultureInfo.InvariantCulture);
+                float z = float.Parse(coordenadas[3], CultureInfo.InvariantCulture);
 
                 vertices = new Vector3[]
                 {
                     new Vector3(x,y,z)
                 };
 
-                Debug.Log("X: " + x + " - Y: " + y + " - Z: " + z);
+                //Debug.Log("X: " + x + " - Y: " + y + " - Z: " + z);
             }
         }
 
-        for (int i = 0; i < cantCaras; i++)
+        for (int i = 0; i < lines.Length; i++)
         {
-            if (lines[i].StartsWith("f ")) //Caras
+            if (lines[i].StartsWith("f  ")) //Caras
             {
                 string[] cara = lines[i].Split(' '); //Separo los vertices
-                string[] verticesCaras = cara[1].Split('/'); //Separo v, vt y vn
-                caras[punteroCaras++] = int.Parse(verticesCaras[0]);
+                Debug.Log("cara1: " + cara[1]);
+                Debug.Log("cara2: " + cara[2]);
+                Debug.Log("cara3: " + cara[3]);
+                Debug.Log("cara4: " + cara[4]);
 
-                verticesCaras = cara[2].Split('/'); //Separo v, vt y vn
-                caras[punteroCaras++] = int.Parse(verticesCaras[0]);
+                string[] verticesCaras = cara[2].Split('/'); //Separo v, vt y vn
+                caras[punteroCaras++] = int.Parse(verticesCaras[2]);
 
                 verticesCaras = cara[3].Split('/'); //Separo v, vt y vn
-                caras[punteroCaras++] = int.Parse(verticesCaras[0]);
+                caras[punteroCaras++] = int.Parse(verticesCaras[3]);
+
+                verticesCaras = cara[4].Split('/'); //Separo v, vt y vn
+                caras[punteroCaras++] = int.Parse(verticesCaras[4]);
             }
         }
     }
@@ -99,5 +106,11 @@ public class FileReader : MonoBehaviour
         obj.GetComponent<MeshFilter>().mesh.vertices = vertices;
         obj.GetComponent<MeshFilter>().mesh.triangles = caras;
         //obj.GetComponent<MeshFilter>().mesh.colors = coloresParedFrente;
+    }
+
+    private void CreateMaterial(GameObject obj)
+    {
+        Material miMaterial = new Material(Shader.Find("Shader"));
+        obj.GetComponent<MeshRenderer>().material = miMaterial;
     }
 }
