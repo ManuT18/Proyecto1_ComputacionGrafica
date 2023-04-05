@@ -151,13 +151,13 @@ public class SceneManager : MonoBehaviour
         // Rotacion de la camara orbital con teclas Q y E
         if (camaraOrbital.activeSelf && Input.GetKey(KeyCode.E))
         {
-            camaraOrbital.transform.RotateAround(centro, -Vector3.up, 2.0f);
+            camaraOrbital.transform.RotateAround(centro, -Vector3.up, 1.0f);
             camaraOrbital.transform.rotation = Quaternion.LookRotation(centro - camaraOrbital.transform.position);
         }
 
         if (camaraOrbital.activeSelf && Input.GetKey(KeyCode.Q))
         {
-            camaraOrbital.transform.RotateAround(centro, Vector3.up, 2.0f);
+            camaraOrbital.transform.RotateAround(centro, Vector3.up, 1.0f);
             camaraOrbital.transform.rotation = Quaternion.LookRotation(centro - camaraOrbital.transform.position);
         }
 
@@ -255,7 +255,7 @@ public class SceneManager : MonoBehaviour
             new Color(0.5f, 0.5f, 0.5f, 1),
             new Color(0.5f, 0.5f, 0.5f, 1),
             new Color(0.5f, 0.5f, 0.5f, 1),
-            new Color(1, 0, 0, 1),
+            new Color(0.5f, 0.5f, 0.5f, 1),
             new Color(0.5f, 0.5f, 0.5f, 1),
             new Color(0.5f, 0.5f, 0.5f, 1),
             new Color(0.5f, 0.5f, 0.5f, 1),
@@ -397,5 +397,5 @@ public class SceneManager : MonoBehaviour
     {
         Material miMaterial = new Material(Shader.Find("Shader"));
         obj.GetComponent<MeshRenderer>().material = miMaterial;
-    }
+    } 
 }

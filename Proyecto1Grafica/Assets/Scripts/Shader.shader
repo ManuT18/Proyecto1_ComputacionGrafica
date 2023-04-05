@@ -1,6 +1,5 @@
 Shader "Shader"
 {
-
     SubShader
     {
         Pass
