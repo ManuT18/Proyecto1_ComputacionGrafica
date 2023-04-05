@@ -7,6 +7,7 @@ public class FileReader : MonoBehaviour
 {
     private Vector3[] vertices;
     private int[] caras;
+    private GameObject objeto;
 
     void Start()
     {
@@ -19,6 +20,13 @@ public class FileReader : MonoBehaviour
         ReadEachLine(fileData);
 
         reader.Close();
+
+        objeto = new GameObject();
+        objeto.name = fileName;
+        objeto.AddComponent<MeshFilter>();
+        objeto.GetComponent<MeshFilter>().mesh = new Mesh();
+        objeto.AddComponent<MeshRenderer>();
+        UpdateMesh(objeto);
 
         Debug.Log(fileData);
     }
@@ -47,6 +55,9 @@ public class FileReader : MonoBehaviour
             //Debug.Log(lines[i]);
         }
 
+        Debug.Log("Cantidad total de caras: " + cantCaras);
+        Debug.Log("Cantidad total de vertices: " + cantVertices);
+
         // Guardo los vertices y las caras en los arreglos
         for (int i = 0; i < cantVertices; i++)
         {
@@ -61,6 +72,8 @@ public class FileReader : MonoBehaviour
                 {
                     new Vector3(x,y,z)
                 };
+
+                Debug.Log("X: " + x + " - Y: " + y + " - Z: " + z);
             }
         }
 
@@ -77,12 +90,14 @@ public class FileReader : MonoBehaviour
 
                 verticesCaras = cara[3].Split('/'); //Separo v, vt y vn
                 caras[punteroCaras++] = int.Parse(verticesCaras[0]);
-
             }
         }
-
-        Debug.Log(cantCaras);
-        Debug.Log(cantVertices);
     }
 
+    private void UpdateMesh(GameObject obj)
+    {
+        obj.GetComponent<MeshFilter>().mesh.vertices = vertices;
+        obj.GetComponent<MeshFilter>().mesh.triangles = caras;
+        //obj.GetComponent<MeshFilter>().mesh.colors = coloresParedFrente;
+    }
 }
