@@ -7,7 +7,7 @@ using UnityEngine;
 public class FileReader : MonoBehaviour
 {
     private Vector3[] vertices;
-    private int[] caras;
+    public int[] caras;
     private GameObject objeto;
 
     void Start()
@@ -37,6 +37,8 @@ public class FileReader : MonoBehaviour
     {
         string[] lines = fileData.Split('\n');
 
+        caras = new int[lines.Length];
+
         // Cuento la cantidad de vertices y caras que tiene mi modelo
         int cantVertices = 0;
         int cantCaras = 0;
@@ -57,15 +59,16 @@ public class FileReader : MonoBehaviour
             //Debug.Log(lines[i]);
         }
 
-        Debug.Log("Cantidad total de caras: " + cantCaras);
-        Debug.Log("Cantidad total de vertices: " + cantVertices);
+        //Debug.Log("Cantidad total de caras: " + cantCaras);
+        //Debug.Log("Cantidad total de vertices: " + cantVertices);
 
         // Guardo los vertices y las caras en los arreglos
         for (int i = 0; i < lines.Length; i++)
         {
+            string[] coordenadas = lines[i].Split(' ');
+
             if (lines[i].StartsWith("v ")) //Vertices
             {
-                string[] coordenadas = lines[i].Split(' ');
                 float x = float.Parse(coordenadas[1], CultureInfo.InvariantCulture);
                 float y = float.Parse(coordenadas[2], CultureInfo.InvariantCulture);
                 float z = float.Parse(coordenadas[3], CultureInfo.InvariantCulture);
@@ -81,22 +84,21 @@ public class FileReader : MonoBehaviour
 
         for (int i = 0; i < lines.Length; i++)
         {
+            string[] cara = lines[i].Split(' '); //Separo los vertices
+
             if (lines[i].StartsWith("f  ")) //Caras
             {
-                string[] cara = lines[i].Split(' '); //Separo los vertices
-                Debug.Log("cara1: " + cara[1]);
-                Debug.Log("cara2: " + cara[2]);
-                Debug.Log("cara3: " + cara[3]);
-                Debug.Log("cara4: " + cara[4]);
-
                 string[] verticesCaras = cara[2].Split('/'); //Separo v, vt y vn
-                caras[punteroCaras++] = int.Parse(verticesCaras[2]);
+                caras[punteroCaras] = int.Parse(verticesCaras[0]);
+                punteroCaras++;
 
                 verticesCaras = cara[3].Split('/'); //Separo v, vt y vn
-                caras[punteroCaras++] = int.Parse(verticesCaras[3]);
+                caras[punteroCaras] = int.Parse(verticesCaras[0]);
+                punteroCaras++;
 
                 verticesCaras = cara[4].Split('/'); //Separo v, vt y vn
-                caras[punteroCaras++] = int.Parse(verticesCaras[4]);
+                caras[punteroCaras] = int.Parse(verticesCaras[0]);
+                punteroCaras++;
             }
         }
     }
