@@ -6,6 +6,7 @@ public class SceneManager : MonoBehaviour
 {
     private GameObject habitacion1;
     private GameObject habitacion2;
+    private GameObject habitacion2a;
 
     // Pared frente
     private GameObject paredFrenteA;
@@ -171,6 +172,10 @@ public class SceneManager : MonoBehaviour
         // Duplico la habitacion1 en habitacion2
         habitacion2 = Instantiate(habitacion1, habitacion1.transform.position, habitacion1.transform.rotation);
         habitacion2.name = "Habitacion2";
+
+        habitacion2a = Instantiate(habitacion2);
+        habitacion2a.transform.localScale = new Vector3(1.05f,1.05f,1.05f);
+        habitacion2a.transform.position = new Vector3(-0.2f,0,-0.2f);
 
         // Traslado la habitacion1
         habitacion1.transform.position = new Vector3(9,0,0);
@@ -436,10 +441,10 @@ public class SceneManager : MonoBehaviour
     {
         verticesPisoExterior = new Vector3[] 
         {
-            new Vector3(-40,-0.001f,-20), //v0
-            new Vector3(-40,-0.001f,50), //v1
-            new Vector3(50,-0.001f,-20), //v2
-            new Vector3(50,-0.001f,50) //v3
+            new Vector3(-1000,-0.001f,-1000), //v0
+            new Vector3(-1000,-0.001f,1000), //v1
+            new Vector3(1000,-0.001f,-1000), //v2
+            new Vector3(1000,-0.001f,1000) //v3
         };
 
         triangulosPisoExterior = new int[] 

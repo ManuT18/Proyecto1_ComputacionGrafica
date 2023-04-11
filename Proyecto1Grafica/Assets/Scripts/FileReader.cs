@@ -27,6 +27,7 @@ public class FileReader : MonoBehaviour
         objeto.AddComponent<MeshFilter>();
         objeto.GetComponent<MeshFilter>().mesh = new Mesh();
         objeto.AddComponent<MeshRenderer>();
+        Debug.Log("a");
         UpdateMesh(objeto);
         CreateMaterial(objeto);
 
@@ -112,8 +113,11 @@ public class FileReader : MonoBehaviour
         Debug.Log("Tamaño arreglo color: " + color.Length);
         
         obj.GetComponent<MeshFilter>().mesh.vertices = vertices;
+        Debug.Log("vertices");
         obj.GetComponent<MeshFilter>().mesh.triangles = caras;
+        Debug.Log("caras");
         obj.GetComponent<MeshFilter>().mesh.colors = color;
+        Debug.Log("color");
     }
 
     private void CreateMaterial(GameObject obj)
