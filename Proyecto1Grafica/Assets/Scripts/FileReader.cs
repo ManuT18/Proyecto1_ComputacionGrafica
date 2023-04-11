@@ -8,6 +8,7 @@ public class FileReader : MonoBehaviour
 {
     private Vector3[] vertices;
     public int[] caras;
+    private Color[] color;
     private GameObject objeto;
 
     void Start()
@@ -22,8 +23,7 @@ public class FileReader : MonoBehaviour
 
         reader.Close();
 
-        objeto = new GameObject();
-        objeto.name = fileName;
+        objeto = new GameObject(fileName);
         objeto.AddComponent<MeshFilter>();
         objeto.GetComponent<MeshFilter>().mesh = new Mesh();
         objeto.AddComponent<MeshRenderer>();
@@ -37,57 +37,59 @@ public class FileReader : MonoBehaviour
     {
         string[] lines = fileData.Split('\n');
 
-        caras = new int[lines.Length];
-
         // Cuento la cantidad de vertices y caras que tiene mi modelo
         int cantVertices = 0;
         int cantCaras = 0;
-        int punteroCaras = 0;
 
         for (int i = 0; i < lines.Length; i++)
         {
             if (lines[i].StartsWith("v ")) //Es un vertice
             {
-                cantVertices++;
+                cantVertices++; 
             }
 
             if (lines[i].StartsWith("f ")) //Es una cara
             {
                 cantCaras++;
             }
-
-            //Debug.Log(lines[i]);
         }
 
-        //Debug.Log("Cantidad total de caras: " + cantCaras);
-        //Debug.Log("Cantidad total de vertices: " + cantVertices);
+        // Asigno el mismo color a cada vertice
+        color = new Color[cantVertices];
 
-        // Guardo los vertices y las caras en los arreglos
+        for (int i = 0; i < cantVertices; i++)
+        {
+            color[i] = new Color(0.5f, 0.5f, 0.5f, 1);
+        }
+
+        // Guardo las coordenadas de los vertices
+        vertices = new Vector3[cantVertices];
+        int punteroVertices = 0;
+
         for (int i = 0; i < lines.Length; i++)
         {
-            string[] coordenadas = lines[i].Split(' ');
-
             if (lines[i].StartsWith("v ")) //Vertices
             {
+                string[] coordenadas = lines[i].Split(' ');
+
                 float x = float.Parse(coordenadas[1], CultureInfo.InvariantCulture);
                 float y = float.Parse(coordenadas[2], CultureInfo.InvariantCulture);
                 float z = float.Parse(coordenadas[3], CultureInfo.InvariantCulture);
 
-                vertices = new Vector3[]
-                {
-                    new Vector3(x,y,z)
-                };
-
-                //Debug.Log("X: " + x + " - Y: " + y + " - Z: " + z);
+                vertices[punteroVertices++] = new Vector3(x,y,z);
             }
         }
 
+        // Guardo los vertices en el orden correcto, que luego formaran los triangulos
+        caras = new int[cantCaras * 3];
+        int punteroCaras = 0;
+
         for (int i = 0; i < lines.Length; i++)
         {
-            string[] cara = lines[i].Split(' '); //Separo los vertices
-
             if (lines[i].StartsWith("f  ")) //Caras
             {
+                string[] cara = lines[i].Split(' '); //Separo los vertices
+
                 string[] verticesCaras = cara[2].Split('/'); //Separo v, vt y vn
                 caras[punteroCaras] = int.Parse(verticesCaras[0]);
                 punteroCaras++;
@@ -105,14 +107,23 @@ public class FileReader : MonoBehaviour
 
     private void UpdateMesh(GameObject obj)
     {
+        Debug.Log("Tamaño arreglo vertices: " + vertices.Length);
+        Debug.Log("Tamaño arreglo caras: " + caras.Length);
+        Debug.Log("Tamaño arreglo color: " + color.Length);
+        
         obj.GetComponent<MeshFilter>().mesh.vertices = vertices;
         obj.GetComponent<MeshFilter>().mesh.triangles = caras;
-        //obj.GetComponent<MeshFilter>().mesh.colors = coloresParedFrente;
+        obj.GetComponent<MeshFilter>().mesh.colors = color;
     }
 
     private void CreateMaterial(GameObject obj)
     {
         Material miMaterial = new Material(Shader.Find("Shader"));
         obj.GetComponent<MeshRenderer>().material = miMaterial;
+    }
+
+    private void CentrarObjeto()
+    {
+
     }
 }

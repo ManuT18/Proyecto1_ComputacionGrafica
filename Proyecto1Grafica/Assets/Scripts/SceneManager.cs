@@ -4,20 +4,26 @@ using UnityEngine;
 
 public class SceneManager : MonoBehaviour
 {
-    // ParedFrente
+    private GameObject habitacion1;
+    private GameObject habitacion2;
+
+    // Pared frente
     private GameObject paredFrenteA;
     private GameObject paredFrenteB;
     private Vector3[] verticesParedFrente;
     private int[] triangulosParedFrente;
 
-    // ParedFondo
-    private GameObject paredFondo;
+    // Pared fondo
+    private GameObject paredFondoA;
+    private GameObject paredFondoB;
     private Vector3[] verticesParedFondo;
     private int[] triangulosParedFondo;
 
-    // ParedesLaterales
-    private GameObject paredLateralA;
-    private GameObject paredLateralB;
+    // Paredes laterales
+    private GameObject paredLateralIzqA;
+    private GameObject paredLateralIzqB;
+    private GameObject paredLateralDerA;
+    private GameObject paredLateralDerB;
     private Vector3[] verticesParedLateral;
     private int[] triangulosParedLateral;
 
@@ -26,8 +32,14 @@ public class SceneManager : MonoBehaviour
     private Vector3[] verticesPiso;
     private int[] triangulosPiso;
 
+    // Piso exterior
+    private GameObject pisoExterior;
+    private Vector3[] verticesPisoExterior;
+    private int[] triangulosPisoExterior;
+
     // Techo
-    private GameObject techo;
+    private GameObject techoA;
+    private GameObject techoB;
 
     // Camaras
     private GameObject camara;
@@ -38,6 +50,7 @@ public class SceneManager : MonoBehaviour
     private Color[] coloresParedFondo;
     private Color[] coloresParedLateral;
     private Color[] coloresPiso;
+    private Color[] coloresPisoExterior;
 
     // Rotacion y movimiento de la camara
     private float speedH = 1.0f;
@@ -46,21 +59,19 @@ public class SceneManager : MonoBehaviour
     private float pitch = 0.0f;
     private float movimientoHorizontal, movimientoVertical;
     private float velocidad = 6.0f;
-    private Vector3 centro = new Vector3(4.0f, 0.0f, 6.0f); // Centro de la escena a la cual la camara orbitara
+    private Vector3 centro = new Vector3(8.0f, 0.0f, 6.0f); // Centro de la escena a la cual la camara orbitara
 
     void Start()
     {
         ParedFrente();
-        paredFrenteA = new GameObject();
-        paredFrenteA.name = "ParedFrenteA";
+        paredFrenteA = new GameObject("ParedFrenteA");
         paredFrenteA.AddComponent<MeshFilter>();
         paredFrenteA.GetComponent<MeshFilter>().mesh = new Mesh();
         paredFrenteA.AddComponent<MeshRenderer>();
         UpdateMeshParedFrente(paredFrenteA);
         CreateMaterial(paredFrenteA);
 
-        paredFrenteB = new GameObject();
-        paredFrenteB.name = "ParedFrenteB";
+        paredFrenteB = new GameObject("ParedFrenteB");
         paredFrenteB.AddComponent<MeshFilter>();
         paredFrenteB.GetComponent<MeshFilter>().mesh = new Mesh();
         paredFrenteB.AddComponent<MeshRenderer>();
@@ -70,53 +81,99 @@ public class SceneManager : MonoBehaviour
         paredFrenteB.transform.position = new Vector3(8,0,0);
 
         ParedFondo();
-        paredFondo = new GameObject();
-        paredFondo.name = "ParedFondo";
-        paredFondo.AddComponent<MeshFilter>();
-        paredFondo.GetComponent<MeshFilter>().mesh = new Mesh();
-        paredFondo.AddComponent<MeshRenderer>();
-        UpdateMeshParedFondo(paredFondo);
-        CreateMaterial(paredFondo);
-        paredFondo.transform.rotation = Quaternion.Euler(0,180,0);
-        paredFondo.transform.position = new Vector3(8,0,12);
+        paredFondoA = new GameObject("ParedFondoA");
+        paredFondoA.AddComponent<MeshFilter>();
+        paredFondoA.GetComponent<MeshFilter>().mesh = new Mesh();
+        paredFondoA.AddComponent<MeshRenderer>();
+        UpdateMeshParedFondo(paredFondoA);
+        CreateMaterial(paredFondoA);
+        paredFondoA.transform.rotation = Quaternion.Euler(0,180,0);
+        paredFondoA.transform.position = new Vector3(8,0,12);
+
+        paredFondoB = new GameObject("ParedFondoA");
+        paredFondoB.AddComponent<MeshFilter>();
+        paredFondoB.GetComponent<MeshFilter>().mesh = new Mesh();
+        paredFondoB.AddComponent<MeshRenderer>();
+        UpdateMeshParedFondo(paredFondoB);
+        CreateMaterial(paredFondoB);
+        paredFondoB.transform.position = new Vector3(0,0,12);
 
         ParedLateral();
-        paredLateralA = new GameObject();
-        paredLateralA.name = "ParedLateralA";
-        paredLateralA.AddComponent<MeshFilter>();
-        paredLateralA.GetComponent<MeshFilter>().mesh = new Mesh();
-        paredLateralA.AddComponent<MeshRenderer>();
-        UpdateMeshParedLateral(paredLateralA);
-        CreateMaterial(paredLateralA);
+        paredLateralIzqA = new GameObject("ParedLateralIzqA");
+        paredLateralIzqA.AddComponent<MeshFilter>();
+        paredLateralIzqA.GetComponent<MeshFilter>().mesh = new Mesh();
+        paredLateralIzqA.AddComponent<MeshRenderer>();
+        UpdateMeshParedLateral(paredLateralIzqA);
+        CreateMaterial(paredLateralIzqA);
 
-        paredLateralB = new GameObject();
-        paredLateralB.name = "ParedLateralB";
-        paredLateralB.AddComponent<MeshFilter>();
-        paredLateralB.GetComponent<MeshFilter>().mesh = new Mesh();
-        paredLateralB.AddComponent<MeshRenderer>();
-        UpdateMeshParedLateral(paredLateralB);
-        CreateMaterial(paredLateralB);
-        paredLateralB.transform.rotation = Quaternion.Euler(0,180,0);
-        paredLateralB.transform.position = new Vector3(8,0,12);
+        paredLateralIzqB = new GameObject("ParedLateralIzqB");
+        paredLateralIzqB.AddComponent<MeshFilter>();
+        paredLateralIzqB.GetComponent<MeshFilter>().mesh = new Mesh();
+        paredLateralIzqB.AddComponent<MeshRenderer>();
+        UpdateMeshParedLateral(paredLateralIzqB);
+        CreateMaterial(paredLateralIzqB);
+        paredLateralIzqB.transform.rotation = Quaternion.Euler(0,180,0);
+        paredLateralIzqB.transform.position = new Vector3(0,0,12);
+
+        paredLateralDerA = new GameObject("ParedLateralDerA");
+        paredLateralDerA.AddComponent<MeshFilter>();
+        paredLateralDerA.GetComponent<MeshFilter>().mesh = new Mesh();
+        paredLateralDerA.AddComponent<MeshRenderer>();
+        UpdateMeshParedLateral(paredLateralDerA);
+        CreateMaterial(paredLateralDerA);
+        paredLateralDerA.transform.rotation = Quaternion.Euler(0,180,0);
+        paredLateralDerA.transform.position = new Vector3(8,0,12);
+
+        paredLateralDerB = new GameObject("ParedLateralDerB");
+        paredLateralDerB.AddComponent<MeshFilter>();
+        paredLateralDerB.GetComponent<MeshFilter>().mesh = new Mesh();
+        paredLateralDerB.AddComponent<MeshRenderer>();
+        UpdateMeshParedLateral(paredLateralDerB);
+        CreateMaterial(paredLateralDerB);
+        paredLateralDerB.transform.position = new Vector3(8,0,0);
 
         Piso();
-        piso = new GameObject();
-        piso.name = "Piso";
+        piso = new GameObject("Piso");
         piso.AddComponent<MeshFilter>();
         piso.GetComponent<MeshFilter>().mesh = new Mesh();
         piso.AddComponent<MeshRenderer>();
         UpdateMeshPiso(piso);
         CreateMaterial(piso);
 
-        techo = new GameObject();
-        techo.name = "Techo";
-        techo.AddComponent<MeshFilter>();
-        techo.GetComponent<MeshFilter>().mesh = new Mesh();
-        techo.AddComponent<MeshRenderer>();
-        UpdateMeshPiso(techo);
-        CreateMaterial(techo);
-        techo.transform.rotation = Quaternion.Euler(0,0,180);
-        techo.transform.position = new Vector3(8,3.5f,0);
+        PisoExterior();
+        pisoExterior = new GameObject("PisoExterior");
+        pisoExterior.AddComponent<MeshFilter>();
+        pisoExterior.GetComponent<MeshFilter>().mesh = new Mesh();
+        pisoExterior.AddComponent<MeshRenderer>();
+        UpdateMeshPisoExterior(pisoExterior);
+        CreateMaterial(pisoExterior);
+
+        techoA = new GameObject("TechoA");
+        techoA.AddComponent<MeshFilter>();
+        techoA.GetComponent<MeshFilter>().mesh = new Mesh();
+        techoA.AddComponent<MeshRenderer>();
+        UpdateMeshPiso(techoA);
+        CreateMaterial(techoA);
+        techoA.transform.rotation = Quaternion.Euler(0,0,180);
+        techoA.transform.position = new Vector3(8,3.5f,0);
+
+        techoB = new GameObject("TechoB");
+        techoB.AddComponent<MeshFilter>();
+        techoB.GetComponent<MeshFilter>().mesh = new Mesh();
+        techoB.AddComponent<MeshRenderer>();
+        UpdateMeshPiso(techoB);
+        CreateMaterial(techoB);
+        techoB.transform.position = new Vector3(0,3.5f,0);
+
+        // Junto las partes de la primera habitacion como hijos de un mismo GameObject
+        AgrupoHabitacion1();
+
+        // Duplico la habitacion1 en habitacion2
+        habitacion2 = Instantiate(habitacion1, habitacion1.transform.position, habitacion1.transform.rotation);
+        habitacion2.name = "Habitacion2";
+
+        // Traslado la habitacion1
+        habitacion1.transform.position = new Vector3(9,0,0);
 
         CreateCamera();
         CreateOrbitalCamera();
@@ -164,7 +221,7 @@ public class SceneManager : MonoBehaviour
         // Activar y desactivar techo
         if (Input.GetKeyDown(KeyCode.T))
         {
-            ocultarTecho(techo.activeSelf);
+            ocultarTecho(techoA.activeSelf);
         }
 
         // Activar y desactivar paredes
@@ -183,9 +240,21 @@ public class SceneManager : MonoBehaviour
     private void ocultarTecho(bool visible)
     {
         if (visible)
-            techo.SetActive(false);
+        {
+            techoA.SetActive(false);
+            techoB.SetActive(false);
+
+            habitacion2.transform.GetChild(9).gameObject.SetActive(false);
+            habitacion2.transform.GetChild(10).gameObject.SetActive(false);
+        }
         else
-            techo.SetActive(true);
+        {
+            techoA.SetActive(true);
+            techoB.SetActive(true);
+
+            habitacion2.transform.GetChild(9).gameObject.SetActive(true);
+            habitacion2.transform.GetChild(10).gameObject.SetActive(true);
+        }
     }
 
     private void ocultarParedes(bool visibles)
@@ -194,17 +263,41 @@ public class SceneManager : MonoBehaviour
         {
             paredFrenteA.SetActive(false);
             paredFrenteB.SetActive(false);
-            paredFondo.SetActive(false);
-            paredLateralA.SetActive(false);
-            paredLateralB.SetActive(false);
+            paredFondoA.SetActive(false);
+            paredFondoB.SetActive(false);
+            paredLateralIzqA.SetActive(false);
+            paredLateralIzqB.SetActive(false);
+            paredLateralDerA.SetActive(false);
+            paredLateralDerB.SetActive(false);
+
+            habitacion2.transform.GetChild(0).gameObject.SetActive(false);
+            habitacion2.transform.GetChild(1).gameObject.SetActive(false);
+            habitacion2.transform.GetChild(2).gameObject.SetActive(false);
+            habitacion2.transform.GetChild(3).gameObject.SetActive(false);
+            habitacion2.transform.GetChild(4).gameObject.SetActive(false);
+            habitacion2.transform.GetChild(5).gameObject.SetActive(false);
+            habitacion2.transform.GetChild(6).gameObject.SetActive(false);
+            habitacion2.transform.GetChild(7).gameObject.SetActive(false);
         }
         else
         {
             paredFrenteA.SetActive(true);
             paredFrenteB.SetActive(true);
-            paredFondo.SetActive(true);
-            paredLateralA.SetActive(true);
-            paredLateralB.SetActive(true);
+            paredFondoA.SetActive(true);
+            paredFondoB.SetActive(true);
+            paredLateralIzqA.SetActive(true);
+            paredLateralIzqB.SetActive(true);
+            paredLateralDerA.SetActive(true);
+            paredLateralDerB.SetActive(true);
+
+            habitacion2.transform.GetChild(0).gameObject.SetActive(true);
+            habitacion2.transform.GetChild(1).gameObject.SetActive(true);
+            habitacion2.transform.GetChild(2).gameObject.SetActive(true);
+            habitacion2.transform.GetChild(3).gameObject.SetActive(true);
+            habitacion2.transform.GetChild(4).gameObject.SetActive(true);
+            habitacion2.transform.GetChild(5).gameObject.SetActive(true);
+            habitacion2.transform.GetChild(6).gameObject.SetActive(true);
+            habitacion2.transform.GetChild(7).gameObject.SetActive(true);
         }
     }
 
@@ -282,10 +375,10 @@ public class SceneManager : MonoBehaviour
 
         coloresParedFondo = new Color[]
         {
-            new Color(1, 0.92f, 0.016f, 1),
-            new Color(1, 0.92f, 0.016f, 1),
-            new Color(1, 0.92f, 0.016f, 1),
-            new Color(1, 0.92f, 0.016f, 1),
+            new Color(1, 0.8627f, 0.3922f, 1),
+            new Color(0.2353f, 0.9412f, 0.8902f, 1),
+            new Color(1, 0.8627f, 0.3922f, 1),
+            new Color(0.2353f, 0.9412f, 0.8902f, 1)
         };
     }
 
@@ -307,10 +400,10 @@ public class SceneManager : MonoBehaviour
 
         coloresParedLateral = new Color[]
         {
-            new Color(0, 0, 0, 1),
-            new Color(0, 1, 1, 1),
-            new Color(0, 0, 0, 1),
-            new Color(0, 1, 1, 1),
+            new Color(1, 0.8627f, 0.3922f, 1),
+            new Color(0.2353f, 0.9412f, 0.8902f, 1),
+            new Color(1, 0.8627f, 0.3922f, 1),
+            new Color(0.2353f, 0.9412f, 0.8902f, 1)
         };
     }
 
@@ -332,31 +425,54 @@ public class SceneManager : MonoBehaviour
 
         coloresPiso = new Color[]
         {
-            new Color(0, 0, 1, 1),
-            new Color(0, 0, 1, 1),
-            new Color(0, 0, 1, 1),
-            new Color(0, 0, 1, 1)
+            new Color(0.3f, 0.3f, 0.3f, 1),
+            new Color(0.3f, 0.3f, 0.3f, 1),
+            new Color(0.3f, 0.3f, 0.3f, 1),
+            new Color(0.3f, 0.3f, 0.3f, 1)
+        };
+    }
+
+    private void PisoExterior()
+    {
+        verticesPisoExterior = new Vector3[] 
+        {
+            new Vector3(-40,-0.001f,-20), //v0
+            new Vector3(-40,-0.001f,50), //v1
+            new Vector3(50,-0.001f,-20), //v2
+            new Vector3(50,-0.001f,50) //v3
+        };
+
+        triangulosPisoExterior = new int[] 
+        {
+            0,1,2,
+            2,1,3
+        };
+
+        coloresPisoExterior = new Color[]
+        {
+            new Color(0.0784f, 0.451f, 0, 1),
+            new Color(0.0784f, 0.451f, 0, 1),
+            new Color(0.0784f, 0.451f, 0, 1),
+            new Color(0.0784f, 0.451f, 0, 1)
         };
     }
 
     private void CreateCamera()
     {
-        camara = new GameObject();
-        camara.name = "Camara";
+        camara = new GameObject("Camara");
         camara.AddComponent<Camera>();
-        camara.transform.position = new Vector3(4, 1.5f, -4);
+        camara.transform.position = new Vector3(4, 1.4f, -4);
 
         camara.GetComponent<Camera>().clearFlags = CameraClearFlags.SolidColor;
-        camara.GetComponent<Camera>().backgroundColor = Color.black;
+        camara.GetComponent<Camera>().backgroundColor = Color.black; 
     }
 
     private void CreateOrbitalCamera()
     {
-        camaraOrbital = new GameObject();
-        camaraOrbital.name = "Camara Orbital";
+        camaraOrbital = new GameObject("Camara Orbital");
         camaraOrbital.AddComponent<Camera>();
-        camaraOrbital.transform.position = new Vector3(4, 8f, -8);
-        camaraOrbital.transform.rotation = Quaternion.Euler(35,0,0);
+        camaraOrbital.transform.position = new Vector3(8, 10f, -8);
+        camaraOrbital.transform.rotation = Quaternion.Euler(40,0,0);
         camaraOrbital.transform.rotation = Quaternion.LookRotation(centro - camaraOrbital.transform.position);
 
         camaraOrbital.GetComponent<Camera>().clearFlags = CameraClearFlags.SolidColor;
@@ -370,6 +486,9 @@ public class SceneManager : MonoBehaviour
         obj.GetComponent<MeshFilter>().mesh.vertices = verticesParedFrente;
         obj.GetComponent<MeshFilter>().mesh.triangles = triangulosParedFrente;
         obj.GetComponent<MeshFilter>().mesh.colors = coloresParedFrente;
+
+        Debug.Log("Cant vertices pared frente: " + verticesParedFrente.Length);
+        Debug.Log("Cant triangulos pared frente: " + triangulosParedFrente.Length);
     }
 
     private void UpdateMeshParedFondo(GameObject obj)
@@ -393,9 +512,33 @@ public class SceneManager : MonoBehaviour
         obj.GetComponent<MeshFilter>().mesh.colors = coloresPiso;
     }
 
+    private void UpdateMeshPisoExterior(GameObject obj)
+    {
+        obj.GetComponent<MeshFilter>().mesh.vertices = verticesPisoExterior;
+        obj.GetComponent<MeshFilter>().mesh.triangles = triangulosPisoExterior;
+        obj.GetComponent<MeshFilter>().mesh.colors = coloresPisoExterior;
+    }
+
     private void CreateMaterial(GameObject obj)
     {
         Material miMaterial = new Material(Shader.Find("Shader"));
         obj.GetComponent<MeshRenderer>().material = miMaterial;
-    } 
+    }
+
+    private void AgrupoHabitacion1()
+    {
+        habitacion1 = new GameObject("Habitacion1");
+
+        paredFrenteA.transform.parent = habitacion1.transform;
+        paredFrenteB.transform.parent = habitacion1.transform;
+        paredFondoA.transform.parent = habitacion1.transform;
+        paredFondoB.transform.parent = habitacion1.transform;
+        paredLateralIzqA.transform.parent = habitacion1.transform;
+        paredLateralIzqB.transform.parent = habitacion1.transform;
+        paredLateralDerA.transform.parent = habitacion1.transform;
+        paredLateralDerB.transform.parent = habitacion1.transform;
+        piso.transform.parent = habitacion1.transform;
+        techoA.transform.parent = habitacion1.transform;
+        techoB.transform.parent = habitacion1.transform;
+    }
 }
