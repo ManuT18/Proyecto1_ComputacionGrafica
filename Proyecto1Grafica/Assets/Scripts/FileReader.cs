@@ -77,6 +77,8 @@ public class FileReader : MonoBehaviour
                 float y = float.Parse(coordenadas[2], CultureInfo.InvariantCulture);
                 float z = float.Parse(coordenadas[3], CultureInfo.InvariantCulture);
 
+                Debug.Log("X: " + x + " Y: " + y + " Z: " + z);
+
                 vertices[punteroVertices++] = new Vector3(x,y,z);
             }
         }
@@ -87,20 +89,24 @@ public class FileReader : MonoBehaviour
 
         for (int i = 0; i < lines.Length; i++)
         {
-            if (lines[i].StartsWith("f  ")) //Caras
+            Debug.Log("hola1");
+            if (lines[i].StartsWith("f ")) //Caras
             {
+                Debug.Log("hola2");
                 string[] cara = lines[i].Split(' '); //Separo los vertices
 
-                string[] verticesCaras = cara[2].Split('/'); //Separo v, vt y vn
-                caras[punteroCaras] = int.Parse(verticesCaras[0]);
+                string[] verticesCaras = cara[1].Split('/'); //Separo v, vt y vn
+                caras[punteroCaras] = int.Parse(verticesCaras[0]) - 1;
+                punteroCaras++;
+
+                Debug.Log(int.Parse(verticesCaras[0]));
+
+                verticesCaras = cara[2].Split('/'); //Separo v, vt y vn
+                caras[punteroCaras] = int.Parse(verticesCaras[0]) - 1;
                 punteroCaras++;
 
                 verticesCaras = cara[3].Split('/'); //Separo v, vt y vn
-                caras[punteroCaras] = int.Parse(verticesCaras[0]);
-                punteroCaras++;
-
-                verticesCaras = cara[4].Split('/'); //Separo v, vt y vn
-                caras[punteroCaras] = int.Parse(verticesCaras[0]);
+                caras[punteroCaras] = int.Parse(verticesCaras[0]) - 1;
                 punteroCaras++;
             }
         }
