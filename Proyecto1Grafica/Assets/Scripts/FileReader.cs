@@ -4,6 +4,8 @@ using System.Globalization;
 using System.IO;
 using UnityEngine;
 
+//comentario
+
 public class FileReader : MonoBehaviour
 {
     private Vector3[] vertices;
