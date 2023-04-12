@@ -1,10 +1,9 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using UnityEngine;
-
-//comentario
 
 public class FileReader : MonoBehaviour
 {
@@ -13,9 +12,8 @@ public class FileReader : MonoBehaviour
     private Color[] color;
     private GameObject objeto;
 
-    void Start()
+    void Start(String fileName)
     {
-        string fileName = "Bed1";
         string path = "Assets/Modelos3d/" + fileName + ".obj";
 
         StreamReader reader = new StreamReader(path);

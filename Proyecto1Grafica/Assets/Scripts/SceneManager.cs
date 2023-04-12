@@ -182,6 +182,8 @@ public class SceneManager : MonoBehaviour
 
         CreateCamera();
         CreateOrbitalCamera();
+
+        FileReader(arturito);
     }
 
     void Update()
