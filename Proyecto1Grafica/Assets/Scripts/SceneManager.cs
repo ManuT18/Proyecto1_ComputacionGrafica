@@ -4,7 +4,10 @@ using UnityEngine;
 
 public class SceneManager : MonoBehaviour
 {
+    public FileReader filereader1;
+
     private GameObject habitacion1;
+    private GameObject habitacion1a;
     private GameObject habitacion2;
     private GameObject habitacion2a;
 
@@ -174,8 +177,14 @@ public class SceneManager : MonoBehaviour
         habitacion2.name = "Habitacion2";
 
         habitacion2a = Instantiate(habitacion2);
-        habitacion2a.transform.localScale = new Vector3(1.05f,1.05f,1.05f);
-        habitacion2a.transform.position = new Vector3(-0.2f,0,-0.2f);
+        habitacion2a.transform.localScale = new Vector3(1.05f, 1.05f, 1.05f);
+        habitacion2a.transform.position = new Vector3(-0.2f, 0, -0.2f);
+        habitacion2a.name = "Habitacion2a";
+
+        habitacion1a = Instantiate(habitacion1);
+        habitacion1a.transform.localScale = new Vector3(1.05f, 1.05f, 1.05f);
+        habitacion1a.transform.position = new Vector3(8.8f, 0, -0.2f);
+        habitacion1a.name = "Habitacion1a";
 
         // Traslado la habitacion1
         habitacion1.transform.position = new Vector3(9,0,0);
@@ -183,7 +192,9 @@ public class SceneManager : MonoBehaviour
         CreateCamera();
         CreateOrbitalCamera();
 
-        FileReader(arturito);
+        filereader1.leer("arturito");
+        GameObject arturito = filereader1.getObjeto();
+        arturito.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
     }
 
     void Update()
@@ -253,6 +264,13 @@ public class SceneManager : MonoBehaviour
 
             habitacion2.transform.GetChild(9).gameObject.SetActive(false);
             habitacion2.transform.GetChild(10).gameObject.SetActive(false);
+
+            habitacion2a.transform.GetChild(9).gameObject.SetActive(false);
+            habitacion2a.transform.GetChild(10).gameObject.SetActive(false);
+
+            habitacion1a.transform.GetChild(9).gameObject.SetActive(false);
+            habitacion1a.transform.GetChild(10).gameObject.SetActive(false);
+
         }
         else
         {
@@ -261,6 +279,13 @@ public class SceneManager : MonoBehaviour
 
             habitacion2.transform.GetChild(9).gameObject.SetActive(true);
             habitacion2.transform.GetChild(10).gameObject.SetActive(true);
+
+            habitacion2a.transform.GetChild(9).gameObject.SetActive(true);
+            habitacion2a.transform.GetChild(10).gameObject.SetActive(true);
+
+            habitacion1a.transform.GetChild(9).gameObject.SetActive(true);
+            habitacion1a.transform.GetChild(10).gameObject.SetActive(true);
+
         }
     }
 
@@ -285,6 +310,24 @@ public class SceneManager : MonoBehaviour
             habitacion2.transform.GetChild(5).gameObject.SetActive(false);
             habitacion2.transform.GetChild(6).gameObject.SetActive(false);
             habitacion2.transform.GetChild(7).gameObject.SetActive(false);
+
+            habitacion2a.transform.GetChild(0).gameObject.SetActive(false);
+            habitacion2a.transform.GetChild(1).gameObject.SetActive(false);
+            habitacion2a.transform.GetChild(2).gameObject.SetActive(false);
+            habitacion2a.transform.GetChild(3).gameObject.SetActive(false);
+            habitacion2a.transform.GetChild(4).gameObject.SetActive(false);
+            habitacion2a.transform.GetChild(5).gameObject.SetActive(false);
+            habitacion2a.transform.GetChild(6).gameObject.SetActive(false);
+            habitacion2a.transform.GetChild(7).gameObject.SetActive(false);
+
+            habitacion1a.transform.GetChild(0).gameObject.SetActive(false);
+            habitacion1a.transform.GetChild(1).gameObject.SetActive(false);
+            habitacion1a.transform.GetChild(2).gameObject.SetActive(false);
+            habitacion1a.transform.GetChild(3).gameObject.SetActive(false);
+            habitacion1a.transform.GetChild(4).gameObject.SetActive(false);
+            habitacion1a.transform.GetChild(5).gameObject.SetActive(false);
+            habitacion1a.transform.GetChild(6).gameObject.SetActive(false);
+            habitacion1a.transform.GetChild(7).gameObject.SetActive(false);
         }
         else
         {
@@ -305,6 +348,24 @@ public class SceneManager : MonoBehaviour
             habitacion2.transform.GetChild(5).gameObject.SetActive(true);
             habitacion2.transform.GetChild(6).gameObject.SetActive(true);
             habitacion2.transform.GetChild(7).gameObject.SetActive(true);
+
+            habitacion2a.transform.GetChild(0).gameObject.SetActive(true);
+            habitacion2a.transform.GetChild(1).gameObject.SetActive(true);
+            habitacion2a.transform.GetChild(2).gameObject.SetActive(true);
+            habitacion2a.transform.GetChild(3).gameObject.SetActive(true);
+            habitacion2a.transform.GetChild(4).gameObject.SetActive(true);
+            habitacion2a.transform.GetChild(5).gameObject.SetActive(true);
+            habitacion2a.transform.GetChild(6).gameObject.SetActive(true);
+            habitacion2a.transform.GetChild(7).gameObject.SetActive(true);
+
+            habitacion1a.transform.GetChild(0).gameObject.SetActive(true);
+            habitacion1a.transform.GetChild(1).gameObject.SetActive(true);
+            habitacion1a.transform.GetChild(2).gameObject.SetActive(true);
+            habitacion1a.transform.GetChild(3).gameObject.SetActive(true);
+            habitacion1a.transform.GetChild(4).gameObject.SetActive(true);
+            habitacion1a.transform.GetChild(5).gameObject.SetActive(true);
+            habitacion1a.transform.GetChild(6).gameObject.SetActive(true);
+            habitacion1a.transform.GetChild(7).gameObject.SetActive(true);
         }
     }
 

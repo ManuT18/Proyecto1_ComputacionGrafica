@@ -3,17 +3,19 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
+using JetBrains.Annotations;
 using UnityEngine;
 
 public class FileReader : MonoBehaviour
 {
     private Vector3[] vertices;
-    public int[] caras;
+    private int[] caras;
     private Color[] color;
     private GameObject objeto;
 
-    void Start(String fileName)
+    public void leer(String fileName)
     {
+
         string path = "Assets/Modelos3d/" + fileName + ".obj";
 
         StreamReader reader = new StreamReader(path);
@@ -32,6 +34,10 @@ public class FileReader : MonoBehaviour
         CreateMaterial(objeto);
 
         Debug.Log(fileData);
+    }
+
+    public GameObject getObjeto() { 
+        return objeto;
     }
 
     void ReadEachLine(string fileData)
