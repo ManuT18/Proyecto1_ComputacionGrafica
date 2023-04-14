@@ -12,6 +12,10 @@ public class FileReader : MonoBehaviour
     private int[] caras;
     private Color[] color;
     private GameObject objeto;
+    private float vertmaxx,vertmaxy,vertmaxz,vertminx,vertminy,vertminz;
+    private int cantVertices = 0;
+    private int cantCaras = 0;
+    private int cantLineas;
 
     public void leer(String fileName)
     {
@@ -29,11 +33,10 @@ public class FileReader : MonoBehaviour
         objeto.AddComponent<MeshFilter>();
         objeto.GetComponent<MeshFilter>().mesh = new Mesh();
         objeto.AddComponent<MeshRenderer>();
-        Debug.Log("a");
         UpdateMesh(objeto);
         CreateMaterial(objeto);
 
-        Debug.Log(fileData);
+        //Debug.Log(fileData);
     }
 
     public GameObject getObjeto() { 
@@ -44,9 +47,10 @@ public class FileReader : MonoBehaviour
     {
         string[] lines = fileData.Split('\n');
 
+        cantLineas = lines.Length;
+
         // Cuento la cantidad de vertices y caras que tiene mi modelo
-        int cantVertices = 0;
-        int cantCaras = 0;
+        
 
         for (int i = 0; i < lines.Length; i++)
         {
@@ -83,10 +87,39 @@ public class FileReader : MonoBehaviour
                 float y = float.Parse(coordenadas[2], CultureInfo.InvariantCulture);
                 float z = float.Parse(coordenadas[3], CultureInfo.InvariantCulture);
 
-                Debug.Log("X: " + x + " Y: " + y + " Z: " + z);
+                if(i == 0)
+                {
+                    vertminx = x;
+                    vertminy = y;
+                    vertminx = z;
+
+                    vertmaxx = x;
+                    vertmaxy = y;
+                    vertmaxz = z;
+                } else
+                {
+                    if (x < vertminx) { vertminx = x; }
+                    if (x > vertmaxx) { vertmaxx = x; }
+                    if (y < vertminy) { vertminy = y; }
+                    if (y > vertmaxy) { vertmaxy = y; }
+                    if (z < vertminz) { vertminz = z; }
+                    if (z > vertmaxz) { vertmaxz = z; }
+                }
+                //Debug.Log("X: " + x + " Y: " + y + " Z: " + z);
 
                 vertices[punteroVertices++] = new Vector3(x,y,z);
             }
+        }
+
+        float restax = (vertminx + vertmaxx) / 2;
+        float restay = (vertminy + vertmaxy) / 2;
+        float restaz = (vertminz + vertmaxz) / 2;
+        
+        for (int i = 0; i < vertices.Length; i++)
+        {
+            vertices[i].x = vertices[i].x - restax;
+            //vertices[i].y = vertices[i].y - restay;
+            vertices[i].z = vertices[i].z - restaz;
         }
 
         // Guardo los vertices en el orden correcto, que luego formaran los triangulos
@@ -95,7 +128,6 @@ public class FileReader : MonoBehaviour
 
         for (int i = 0; i < lines.Length; i++)
         {
-            Debug.Log("hola1");
             if (lines[i].StartsWith("f ")) //Caras
             {
                 Debug.Log("hola2");
@@ -120,16 +152,16 @@ public class FileReader : MonoBehaviour
 
     private void UpdateMesh(GameObject obj)
     {
-        Debug.Log("Tamaño arreglo vertices: " + vertices.Length);
-        Debug.Log("Tamaño arreglo caras: " + caras.Length);
-        Debug.Log("Tamaño arreglo color: " + color.Length);
+        //Debug.Log("Tamaño arreglo vertices: " + vertices.Length);
+        //Debug.Log("Tamaño arreglo caras: " + caras.Length);
+        //Debug.Log("Tamaño arreglo color: " + color.Length);
         
         obj.GetComponent<MeshFilter>().mesh.vertices = vertices;
-        Debug.Log("vertices");
+        //Debug.Log("vertices");
         obj.GetComponent<MeshFilter>().mesh.triangles = caras;
-        Debug.Log("caras");
+        //Debug.Log("caras");
         obj.GetComponent<MeshFilter>().mesh.colors = color;
-        Debug.Log("color");
+        //Debug.Log("color");
     }
 
     private void CreateMaterial(GameObject obj)
@@ -138,8 +170,5 @@ public class FileReader : MonoBehaviour
         obj.GetComponent<MeshRenderer>().material = miMaterial;
     }
 
-    private void CentrarObjeto()
-    {
-
-    }
+    
 }

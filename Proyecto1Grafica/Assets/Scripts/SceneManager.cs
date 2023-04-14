@@ -192,6 +192,11 @@ public class SceneManager : MonoBehaviour
         CreateCamera();
         CreateOrbitalCamera();
 
+<<<<<<< HEAD
+        filereader1.leer("arturitomovido");
+        GameObject arturito = filereader1.getObjeto();
+        arturito.transform.localScale = new Vector3(0.05f, 0.05f, 0.05f);
+=======
         filereader.leer("arturito");
         GameObject arturito = filereader.getObjeto();
         arturito.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
@@ -211,6 +216,7 @@ public class SceneManager : MonoBehaviour
         filereader.leer("sillaPlastica");
         GameObject sillaPlastica = filereader.getObjeto();
         sillaPlastica.transform.localScale = new Vector3(1f, 1f, 1f);
+>>>>>>> 2fe244e31bb6b7c1829d4ce3705da377a951e2ba
     }
 
     void Update()
