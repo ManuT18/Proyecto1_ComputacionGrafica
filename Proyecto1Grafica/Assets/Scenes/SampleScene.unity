@@ -153,6 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3c5bba257b15d484d9e9bd0d90d555aa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  filereader: {fileID: 1745078440}
 --- !u!4 &1745078439
 Transform:
   m_ObjectHideFlags: 0
@@ -180,4 +181,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a26276e020a2c744ba3f15314254b846, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  caras: 

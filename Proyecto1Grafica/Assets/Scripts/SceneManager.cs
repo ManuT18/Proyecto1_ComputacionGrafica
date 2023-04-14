@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class SceneManager : MonoBehaviour
 {
-    public FileReader filereader1;
+    public FileReader filereader;
 
     private GameObject habitacion1;
     private GameObject habitacion1a;
@@ -192,9 +192,25 @@ public class SceneManager : MonoBehaviour
         CreateCamera();
         CreateOrbitalCamera();
 
-        filereader1.leer("arturito");
-        GameObject arturito = filereader1.getObjeto();
+        filereader.leer("arturito");
+        GameObject arturito = filereader.getObjeto();
         arturito.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
+
+        filereader.leer("escritorio");
+        GameObject escritorio = filereader.getObjeto();
+        escritorio.transform.localScale = new Vector3(0.18f, 0.18f, 0.18f);
+
+        filereader.leer("notebook");
+        GameObject notebook = filereader.getObjeto();
+        notebook.transform.localScale = new Vector3(2.2f, 2.2f, 2.2f);
+
+        filereader.leer("profesor");
+        GameObject profesor = filereader.getObjeto();
+        profesor.transform.localScale = new Vector3(0.6f, 0.6f, 0.6f);
+
+        filereader.leer("sillaPlastica");
+        GameObject sillaPlastica = filereader.getObjeto();
+        sillaPlastica.transform.localScale = new Vector3(1f, 1f, 1f);
     }
 
     void Update()
