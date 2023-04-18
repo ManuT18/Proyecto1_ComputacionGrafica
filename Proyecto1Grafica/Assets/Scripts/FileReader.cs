@@ -12,14 +12,13 @@ public class FileReader : MonoBehaviour
     private int[] caras;
     private Color[] color;
     private GameObject objeto;
-    private float vertmaxx,vertmaxy,vertmaxz,vertminx,vertminy,vertminz;
+    private float vertmaxx, vertmaxy, vertmaxz, vertminx, vertminy, vertminz;
     private int cantVertices = 0;
     private int cantCaras = 0;
     private int cantLineas;
 
     public void leer(String fileName)
     {
-
         string path = "Assets/Modelos3d/" + fileName + ".obj";
 
         StreamReader reader = new StreamReader(path);
@@ -35,11 +34,10 @@ public class FileReader : MonoBehaviour
         objeto.AddComponent<MeshRenderer>();
         UpdateMesh(objeto);
         CreateMaterial(objeto);
-
-        //Debug.Log(fileData);
     }
 
     public GameObject getObjeto() { 
+
         return objeto;
     }
 
@@ -51,7 +49,6 @@ public class FileReader : MonoBehaviour
 
         // Cuento la cantidad de vertices y caras que tiene mi modelo
         
-
         for (int i = 0; i < lines.Length; i++)
         {
             if (lines[i].StartsWith("v ")) //Es un vertice
@@ -77,6 +74,8 @@ public class FileReader : MonoBehaviour
         vertices = new Vector3[cantVertices];
         int punteroVertices = 0;
 
+        bool flag = true; // Flag para guardar las componentes del primer vertice encontrado en el archivo obj (solo una vez)
+
         for (int i = 0; i < lines.Length; i++)
         {
             if (lines[i].StartsWith("v ")) //Vertices
@@ -87,11 +86,13 @@ public class FileReader : MonoBehaviour
                 float y = float.Parse(coordenadas[2], CultureInfo.InvariantCulture);
                 float z = float.Parse(coordenadas[3], CultureInfo.InvariantCulture);
 
-                if(i == 0)
+                if (flag)
                 {
+                    flag = false;
+
                     vertminx = x;
                     vertminy = y;
-                    vertminx = z;
+                    vertminz = z;
 
                     vertmaxx = x;
                     vertmaxy = y;
@@ -105,7 +106,6 @@ public class FileReader : MonoBehaviour
                     if (z < vertminz) { vertminz = z; }
                     if (z > vertmaxz) { vertmaxz = z; }
                 }
-                //Debug.Log("X: " + x + " Y: " + y + " Z: " + z);
 
                 vertices[punteroVertices++] = new Vector3(x,y,z);
             }
@@ -118,7 +118,7 @@ public class FileReader : MonoBehaviour
         for (int i = 0; i < vertices.Length; i++)
         {
             vertices[i].x = vertices[i].x - restax;
-            //vertices[i].y = vertices[i].y - restay;
+            vertices[i].y = vertices[i].y - restay;
             vertices[i].z = vertices[i].z - restaz;
         }
 
@@ -130,14 +130,11 @@ public class FileReader : MonoBehaviour
         {
             if (lines[i].StartsWith("f ")) //Caras
             {
-                Debug.Log("hola2");
                 string[] cara = lines[i].Split(' '); //Separo los vertices
 
                 string[] verticesCaras = cara[1].Split('/'); //Separo v, vt y vn
                 caras[punteroCaras] = int.Parse(verticesCaras[0]) - 1;
                 punteroCaras++;
-
-                Debug.Log(int.Parse(verticesCaras[0]));
 
                 verticesCaras = cara[2].Split('/'); //Separo v, vt y vn
                 caras[punteroCaras] = int.Parse(verticesCaras[0]) - 1;
@@ -152,16 +149,9 @@ public class FileReader : MonoBehaviour
 
     private void UpdateMesh(GameObject obj)
     {
-        //Debug.Log("Tamaño arreglo vertices: " + vertices.Length);
-        //Debug.Log("Tamaño arreglo caras: " + caras.Length);
-        //Debug.Log("Tamaño arreglo color: " + color.Length);
-        
         obj.GetComponent<MeshFilter>().mesh.vertices = vertices;
-        //Debug.Log("vertices");
         obj.GetComponent<MeshFilter>().mesh.triangles = caras;
-        //Debug.Log("caras");
         obj.GetComponent<MeshFilter>().mesh.colors = color;
-        //Debug.Log("color");
     }
 
     private void CreateMaterial(GameObject obj)
@@ -170,5 +160,17 @@ public class FileReader : MonoBehaviour
         obj.GetComponent<MeshRenderer>().material = miMaterial;
     }
 
-    
+    public void SetColor(float r, float g, float b)
+    {
+        // Asigno el mismo color a cada vertice
+        color = new Color[cantVertices];
+
+        for (int i = 0; i < cantVertices; i++)
+        {
+            color[i] = new Color(r, g, b, 1);
+        }
+
+        objeto.GetComponent<MeshFilter>().mesh.colors = color;
+    }
+
 }
