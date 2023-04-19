@@ -807,8 +807,12 @@ public class SceneManager : MonoBehaviour
         
         GameObject candelabro1 = CrearCandelabro();
         candelabro1.name = "candelabro1";
-        candelabro1.transform.position = new Vector3(5, 5, 5);
-        candelabro1.transform.localScale = new Vector3(2,2,2);
+        candelabro1.transform.position = new Vector3(13, 2.65f, 6);
+
+        GameObject candelabro2 = CrearCandelabro();
+        candelabro2.name = "candelabro2";
+        candelabro2.transform.position = new Vector3(4, 2.65f, 6);
+
     }
 
     private GameObject CrearCandelabro()
@@ -818,65 +822,75 @@ public class SceneManager : MonoBehaviour
 
         filereader.leer("candelabro");
         GameObject candelabro = filereader.getObjeto();
+        candelabro.transform.SetParent(padre.transform, true);
+        filereader.SetColor(0.1f, 0.1f, 0.1f);
+
 
         filereader.leer("vela");
         GameObject vela1 = filereader.getObjeto();
         vela1.name = "vela1";
+        vela1.transform.SetParent(candelabro.transform, true);
+        filereader.SetColor(0.89f, 0.77f, 0.51f);
 
-        GameObject vela2 = filereader.getObjeto();
+        GameObject vela2 = Instantiate(vela1);
         vela2.name = "vela2";
+        vela2.transform.SetParent(candelabro.transform, true);
 
-        GameObject vela3 = filereader.getObjeto();
+        GameObject vela3 = Instantiate(vela1);
         vela3.name = "vela3";
+        vela3.transform.SetParent(candelabro.transform, true);
 
-        GameObject vela4 = filereader.getObjeto();
+        GameObject vela4 = Instantiate(vela1);
         vela4.name = "vela4";
-
+        vela4.transform.SetParent(candelabro.transform, true);
+        
+        
         filereader.leer("llama");
         GameObject llama1 = filereader.getObjeto();
         llama1.name = "llama1";
-
-        GameObject llama2 = filereader.getObjeto();
+        llama1.transform.SetParent(vela1.transform, true);
+        filereader.SetColor(0.9f, 0.1f, 0);
+        
+        GameObject llama2 = Instantiate(llama1);
         llama2.name = "llama2";
-
-        GameObject llama3 = filereader.getObjeto();
+        llama2.transform.SetParent(vela2.transform, true);
+        
+        GameObject llama3 = Instantiate(llama1);
         llama3.name = "llama3";
+        llama3.transform.SetParent(vela3.transform, true);
 
-        GameObject llama4 = filereader.getObjeto();
+        GameObject llama4 = Instantiate(llama1);
         llama4.name = "llama4";
+        llama4.transform.SetParent(vela4.transform, true);
 
 
-        //llama1.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
         candelabro.transform.localScale = new Vector3(0.04f, 0.04f, 0.04f);
+
+
         vela1.transform.localScale = new Vector3(4, 4, 4);
-
-
-        llama1.transform.rotation = Quaternion.Euler(-90, 0, 0);
         vela1.transform.rotation = Quaternion.Euler(-90, 0, 0);
+        vela1.transform.position = new Vector3(0, 0, 0.96f);
 
 
-        vela1.transform.position = new Vector3(-0.0079f, 0.035f, 23.5f);
-        vela2.transform.position = new Vector3(-0.0079f, 0.035f, -23.5f);
-        vela3.transform.position = new Vector3(-23.5f, 0.035f, 0);
-        vela4.transform.position = new Vector3(23.5f, 0.035f, 0);
-
-        
-        candelabro.transform.SetParent(padre.transform, true);
-        vela1.transform.SetParent(candelabro.transform, true);
-        //vela2.transform.SetParent(candelabro.transform, true);
-        //vela3.transform.SetParent(candelabro.transform, true);
-        //vela4.transform.SetParent(candelabro.transform, true);
-        //llama1.transform.SetParent(vela1.transform, true);
-        //llama2.transform.SetParent(vela2.transform, true);
-        //llama3.transform.SetParent(vela3.transform, true);
-        //llama4.transform.SetParent(vela4.transform, true);
-        
+        vela2.transform.localScale = new Vector3(4, 4, 4);
+        vela2.transform.rotation = Quaternion.Euler(-90, 0, 0);
+        vela2.transform.position = new Vector3(0, 0, -0.96f);
 
 
+        vela3.transform.localScale = new Vector3(4, 4, 4);
+        vela3.transform.rotation = Quaternion.Euler(-90, 0, 0);
+        vela3.transform.position = new Vector3(0.96f, 0, 0);
+
+
+        vela4.transform.localScale = new Vector3(4, 4, 4);
+        vela4.transform.rotation = Quaternion.Euler(-90, 0, 0);
+        vela4.transform.position = new Vector3(-0.96f, 0, 0);   
         
 
-
-
+        llama1.transform.position = new Vector3(-0.01f, 0.2f, 0.95f);
+        llama2.transform.position = new Vector3(-0.01f, 0.2f, -0.97f);
+        llama3.transform.position = new Vector3(0.95f, 0.2f, -0.01f);
+        llama4.transform.position = new Vector3(-0.97f, 0.2f, -0.01f);
         
 
         return padre;
