@@ -1,0 +1,24 @@
+# Blender 3.4.1 MTL File: 'None'
+# www.blender.org
+
+newmtl sm0106_EntranceLight01A_A_Mat
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Manu/Desktop/objetos 3d/PC Computer - Resident Evil 7 Biohazard - Entrance Chandelier/Entrancelight/sm0106_EntranceLight01A_ALBM.png
+map_Ks C:/Users/Manu/Desktop/objetos 3d/PC Computer - Resident Evil 7 Biohazard - Entrance Chandelier/Entrancelight/sm0106_EntranceLight01A_ALBM.png
+map_Bump C:/Users/Manu/Desktop/objetos 3d/PC Computer - Resident Evil 7 Biohazard - Entrance Chandelier/Entrancelight/sm0106_EntranceLight01A_NRMR.png
+
+newmtl sm0106_EntranceLight01A_B_Mat
+Ns 32.000008
+Ka 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Manu/Desktop/objetos 3d/PC Computer - Resident Evil 7 Biohazard - Entrance Chandelier/Entrancelight/sm0106_EntranceLight01A_ALBM.png
+map_Ks C:/Users/Manu/Desktop/objetos 3d/PC Computer - Resident Evil 7 Biohazard - Entrance Chandelier/Entrancelight/sm0106_EntranceLight01A_ALBM.png
+map_Bump C:/Users/Manu/Desktop/objetos 3d/PC Computer - Resident Evil 7 Biohazard - Entrance Chandelier/Entrancelight/sm0106_EntranceLight01A_NRMR.png

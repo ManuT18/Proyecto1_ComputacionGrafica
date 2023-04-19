@@ -1,0 +1,62 @@
+# Blender 3.4.1 MTL File: 'None'
+# www.blender.org
+
+newmtl BottomPart2
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Manu/Desktop/objetos 3d/Custom Edited - Pokemon Customs - Pokedex 4th Generation/PokeDex4GenModel/Texture2.png
+
+newmtl BottomScreen
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Manu/Desktop/objetos 3d/Custom Edited - Pokemon Customs - Pokedex 4th Generation/PokeDex4GenModel/BottomScreen.png
+
+newmtl Grey
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.737255 0.737255 0.737255
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl ModelTexture
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Manu/Desktop/objetos 3d/Custom Edited - Pokemon Customs - Pokedex 4th Generation/PokeDex4GenModel/Texturetest.png
+
+newmtl Red
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.862745 0.247059 0.243137
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+
+newmtl TopScreen
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.450000
+d 1.000000
+illum 2
+map_Kd C:/Users/Manu/Desktop/objetos 3d/Custom Edited - Pokemon Customs - Pokedex 4th Generation/PokeDex4GenModel/TopScreen.png

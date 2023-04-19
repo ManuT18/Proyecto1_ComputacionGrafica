@@ -689,10 +689,196 @@ public class SceneManager : MonoBehaviour
 
     private void ObjetosAula2() // Aula invertida
     {
-        filereader.leer("arturito");
-        GameObject arturito = filereader.getObjeto();
-        arturito.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
-        arturito.transform.position = new Vector3(0, 0, 0);
-        arturito.transform.rotation = Quaternion.Euler(0,0,0);
+        filereader.leer("gohan");
+        GameObject profegohan = filereader.getObjeto();
+        profegohan.transform.position = new Vector3(13, 1.26f, 10);
+        profegohan.transform.rotation = Quaternion.Euler(0, 180, 0);
+        profegohan.transform.localScale = new Vector3(0.05f, 0.05f, 0.05f);
+        filereader.SetColor(0.5f, 0.45f, 0.3f);
+
+        filereader.leer("mesa2");
+        GameObject mesa1 = filereader.getObjeto();
+        GameObject mesa2, mesa3;
+
+        mesa1.transform.position = new Vector3(13, 0.5f, 7.8f);
+        mesa1.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
+        mesa1.transform.rotation = Quaternion.Euler(0, -90, 0);
+        filereader.SetColor(0.2f, 0.1f, 0);
+        mesa1.name = "mesa1";
+
+        mesa2 = Instantiate(mesa1, mesa1.transform.position, mesa1.transform.rotation);
+        mesa3 = Instantiate(mesa1, mesa1.transform.position, mesa1.transform.rotation);
+
+        mesa2.transform.position = new Vector3(13, 0.5f, 5.3f);
+        mesa2.name = "mesa2";
+
+        mesa3.transform.position = new Vector3(13, 0.5f, 2.8f);
+        mesa3.name = "mesa3";
+
+        filereader.leer("bulbasaur");
+        GameObject bulbasaurmascota = filereader.getObjeto();
+        bulbasaurmascota.transform.position = new Vector3(11.3f, 0.95f, 2.8f);
+        bulbasaurmascota.transform.localScale = new Vector3(30, 30, 30);
+        filereader.SetColor(0.47f, 0.72f, 0.68f);
+
+        filereader.leer("caterpie");
+        GameObject caterpiemascota = filereader.getObjeto();
+        caterpiemascota.transform.position = new Vector3(14.7f, 0.91f, 2.8f);
+        caterpiemascota.transform.localScale = new Vector3(0.05f, 0.05f, 0.05f);
+        filereader.SetColor(0.49f, 0.8f, 0.42f);
+
+        filereader.leer("charmander");
+        GameObject charmandermascota = filereader.getObjeto();
+        charmandermascota.transform.position = new Vector3(11.3f, 1.045f, 5.3f);
+        charmandermascota.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
+        filereader.SetColor(0.91f, 0.46f, 0.11f);
+
+        filereader.leer("metapod");
+        GameObject metapodmascota = filereader.getObjeto();
+        metapodmascota.transform.position = new Vector3(14.7f, 0.982f, 5.3f);
+        metapodmascota.transform.localScale = new Vector3(0.1f, 0.1f, 0.1f);
+        filereader.SetColor(0.64f, 0.82f, 0.37f);
+
+        filereader.leer("pikachu");
+        GameObject pikachumascota = filereader.getObjeto();
+        pikachumascota.transform.position = new Vector3(14.7f, 1.06f, 7.8f);
+        pikachumascota.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
+        filereader.SetColor(0.92f, 0.77f, 0.06f);
+
+        filereader.leer("squirtle");
+        GameObject squirtlemascota = filereader.getObjeto();
+        squirtlemascota.transform.position = new Vector3(11.3f, 1.025f, 7.8f);
+        squirtlemascota.transform.localScale = new Vector3(0.2f, 0.2f, 0.2f);
+        filereader.SetColor(0.42f, 0.84f, 0.98f);
+
+        filereader.leer("pokedex");
+        GameObject pokedex1 = filereader.getObjeto();
+        pokedex1.transform.position = new Vector3(12.5f, 0.95f, 7.8f);
+        pokedex1.transform.rotation = Quaternion.Euler(0, 180, 0);
+        pokedex1.transform.localScale = new Vector3(0.1f, 0.1f, 0.1f);
+        filereader.SetColor(0.75f, 0.44f, 0.44f);
+        pokedex1.name = "pokedex1";
+
+        GameObject pokedex2 = Instantiate(pokedex1, pokedex1.transform.position, pokedex1.transform.rotation);
+        pokedex2.transform.position = new Vector3(13.5f, 0.95f, 7.8f);
+        pokedex2.name = "pokedex2";
+
+        GameObject pokedex3 = Instantiate(pokedex1, pokedex1.transform.position, pokedex1.transform.rotation);
+        pokedex3.transform.position = new Vector3(13.5f, 0.95f, 3);
+        pokedex3.name = "pokedex3";
+        
+        GameObject pokedex4 = Instantiate(pokedex1, pokedex1.transform.position, pokedex1.transform.rotation);
+        pokedex4.transform.position = new Vector3(12.5f, 0.95f, 3);
+        pokedex4.name = "pokedex4";
+        
+        GameObject pokedex5 = Instantiate(pokedex1, pokedex1.transform.position, pokedex1.transform.rotation);
+        pokedex5.transform.position = new Vector3(13.5f, 0.95f, 5.35f);
+        pokedex5.name = "pokedex5";
+
+        GameObject pokedex6 = Instantiate(pokedex1, pokedex1.transform.position, pokedex1.transform.rotation);
+        pokedex6.transform.position = new Vector3(12.5f, 0.95f, 5.35f);
+        pokedex6.name = "pokedex6";
+
+        filereader.leer("silla2");
+        GameObject silla1 = filereader.getObjeto();
+        silla1.transform.position = new Vector3(12.2f, 0.65f, 6.8f);
+        silla1.transform.localScale = new Vector3(0.016f, 0.016f, 0.016f);
+        silla1.name = "silla1";
+
+        GameObject silla2 = Instantiate(silla1, silla1.transform.position, silla1.transform.rotation);
+        silla2.transform.position = new Vector3(13.8f, 0.65f, 6.8f);
+        silla2.name = "silla2";
+
+        GameObject silla3 = Instantiate(silla1, silla1.transform.position, silla1.transform.rotation);
+        silla3.transform.position = new Vector3(13.8f, 0.65f, 4.3f);
+        silla3.name = "silla3";
+
+        GameObject silla4 = Instantiate(silla1, silla1.transform.position, silla1.transform.rotation);
+        silla4.transform.position = new Vector3(12.2f, 0.65f, 4.3f);
+        silla4.name = "silla4";
+
+        GameObject silla5 = Instantiate(silla1, silla1.transform.position, silla1.transform.rotation);
+        silla5.transform.position = new Vector3(12.2f, 0.65f, 1.8f);
+        silla5.name = "silla5";
+
+        GameObject silla6 = Instantiate(silla1, silla1.transform.position, silla1.transform.rotation);
+        silla6.transform.position = new Vector3(13.8f, 0.65f, 1.8f);
+        silla6.name = "silla6";
+        
+        GameObject candelabro1 = CrearCandelabro();
+        candelabro1.name = "candelabro1";
+        candelabro1.transform.position = new Vector3(5, 5, 5);
+        candelabro1.transform.localScale = new Vector3(2,2,2);
+    }
+
+    private GameObject CrearCandelabro()
+    {
+        GameObject padre = new GameObject();
+
+
+        filereader.leer("candelabro");
+        GameObject candelabro = filereader.getObjeto();
+
+        filereader.leer("vela");
+        GameObject vela1 = filereader.getObjeto();
+        vela1.name = "vela1";
+
+        GameObject vela2 = filereader.getObjeto();
+        vela2.name = "vela2";
+
+        GameObject vela3 = filereader.getObjeto();
+        vela3.name = "vela3";
+
+        GameObject vela4 = filereader.getObjeto();
+        vela4.name = "vela4";
+
+        filereader.leer("llama");
+        GameObject llama1 = filereader.getObjeto();
+        llama1.name = "llama1";
+
+        GameObject llama2 = filereader.getObjeto();
+        llama2.name = "llama2";
+
+        GameObject llama3 = filereader.getObjeto();
+        llama3.name = "llama3";
+
+        GameObject llama4 = filereader.getObjeto();
+        llama4.name = "llama4";
+
+
+        //llama1.transform.localScale = new Vector3(0.01f, 0.01f, 0.01f);
+        candelabro.transform.localScale = new Vector3(0.04f, 0.04f, 0.04f);
+        vela1.transform.localScale = new Vector3(4, 4, 4);
+
+
+        llama1.transform.rotation = Quaternion.Euler(-90, 0, 0);
+        vela1.transform.rotation = Quaternion.Euler(-90, 0, 0);
+
+
+        vela1.transform.position = new Vector3(-0.0079f, 0.035f, 23.5f);
+        vela2.transform.position = new Vector3(-0.0079f, 0.035f, -23.5f);
+        vela3.transform.position = new Vector3(-23.5f, 0.035f, 0);
+        vela4.transform.position = new Vector3(23.5f, 0.035f, 0);
+
+        
+        candelabro.transform.SetParent(padre.transform, true);
+        vela1.transform.SetParent(candelabro.transform, true);
+        //vela2.transform.SetParent(candelabro.transform, true);
+        //vela3.transform.SetParent(candelabro.transform, true);
+        //vela4.transform.SetParent(candelabro.transform, true);
+        //llama1.transform.SetParent(vela1.transform, true);
+        //llama2.transform.SetParent(vela2.transform, true);
+        //llama3.transform.SetParent(vela3.transform, true);
+        //llama4.transform.SetParent(vela4.transform, true);
+        
+
+
+        
+
+
+
+        
+
+        return padre;
     }
 }

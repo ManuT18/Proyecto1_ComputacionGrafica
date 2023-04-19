@@ -1,0 +1,13 @@
+# Blender 3.4.1 MTL File: 'None'
+# www.blender.org
+
+newmtl M_Boardroom_Table
+Ns 10.000005
+Ka 1.000000 1.000000 1.000000
+Ks 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 1
+map_Kd C:/Users/Manu/Desktop/objetos 3d/PC Computer - System Shock - Boardroom Table/Boardroom Table/boardroom_table_phong2_BaseColor.png
+map_Ke C:/Users/Manu/Desktop/objetos 3d/PC Computer - System Shock - Boardroom Table/Boardroom Table/boardroom_table_phong2_Emissive.png
+map_Bump C:/Users/Manu/Desktop/objetos 3d/PC Computer - System Shock - Boardroom Table/Boardroom Table/boardroom_table_phong2_Normal.png

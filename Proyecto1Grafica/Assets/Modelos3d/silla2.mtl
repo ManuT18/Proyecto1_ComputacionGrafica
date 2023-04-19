@@ -1,0 +1,13 @@
+# Blender 3.4.1 MTL File: 'None'
+# www.blender.org
+
+newmtl Material_000001
+Ns 31.372540
+Ka 1.000000 1.000000 1.000000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+illum 1
+map_Kd C:/Users/Manu/Desktop/objetos 3d/PC Computer - Fallout 76 - Camping Chair 2/Camping Chair 2/camping_chair01_d.png
+map_Ks C:/Users/Manu/Desktop/objetos 3d/PC Computer - Fallout 76 - Camping Chair 2/Camping Chair 2/camping_chair01_r.png
+map_d C:/Users/Manu/Desktop/objetos 3d/PC Computer - Fallout 76 - Camping Chair 2/Camping Chair 2/camping_chair01_alpha.png
+map_Bump C:/Users/Manu/Desktop/objetos 3d/PC Computer - Fallout 76 - Camping Chair 2/Camping Chair 2/camping_chair01_n.png
