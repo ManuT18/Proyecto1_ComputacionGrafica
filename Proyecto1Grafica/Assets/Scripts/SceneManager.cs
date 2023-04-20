@@ -14,6 +14,11 @@ public class SceneManager : MonoBehaviour
     private GameObject marcoPuerta1;
     private GameObject marcoPuerta2;
 
+    private GameObject puerta1;
+    private GameObject puerta2;
+    private GameObject puerta3;
+    private GameObject puerta4;
+
     // Pared frente
     private GameObject paredFrenteA;
     private GameObject paredFrenteB;
@@ -68,6 +73,8 @@ public class SceneManager : MonoBehaviour
     private float velocidad = 6.0f;
     private Vector3 centro = new Vector3(8.0f, 0.0f, 6.0f); // Centro de la escena a la cual la camara orbitara
 
+    private bool flagPuertas = true;
+
     void Start()
     {
         // Creo la estructura de la habitacion
@@ -97,10 +104,11 @@ public class SceneManager : MonoBehaviour
         ObjetosAula1(); 
         ObjetosAula2();
 
+        ColocarPuertas();
+
         // Creacion de camaras
         CreateCamera();
         CreateOrbitalCamera();
-
     }
 
     void Update()
@@ -158,6 +166,12 @@ public class SceneManager : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.C))
         {
             cambiarCamara(camara.activeSelf);
+        }
+
+        // Abrir y cerrar puertas
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            AbrirPuertas();
         }
     }
 
@@ -655,6 +669,12 @@ public class SceneManager : MonoBehaviour
         sillaPlastica.transform.localScale = new Vector3(0.858f, 0.858f, 0.858f);
         sillaPlastica.transform.position = new Vector3(1.6f, 0.53f, 7.1f);
         filereader.SetColor(0.7f, 0.7f, 0.7f);
+        
+        filereader.leer("pizarron");
+        GameObject pizarron1 = filereader.getObjeto();
+        pizarron1.transform.position = new Vector3(4.2f, 1.5f, 11.923f);
+        pizarron1.transform.rotation = Quaternion.Euler(0,90,0);
+        filereader.SetColor(0.9f, 0.9f, 0.9f);
 
         escritorio.transform.parent = banco1.transform;
         notebook.transform.parent = banco1.transform;
@@ -687,7 +707,7 @@ public class SceneManager : MonoBehaviour
         filereader.SetColor(0.5f, 0.45f, 0.3f);
     }
 
-    private void ObjetosAula2() // Aula invertida
+    private void ObjetosAula2() // Aula pokemones
     {
         filereader.leer("gohan");
         GameObject profegohan = filereader.getObjeto();
@@ -804,6 +824,12 @@ public class SceneManager : MonoBehaviour
         GameObject silla6 = Instantiate(silla1, silla1.transform.position, silla1.transform.rotation);
         silla6.transform.position = new Vector3(13.8f, 0.65f, 1.8f);
         silla6.name = "silla6";
+
+        filereader.leer("pizarron");
+        GameObject pizarron2 = filereader.getObjeto();
+        pizarron2.transform.position = new Vector3(13f, 1.5f, 11.923f);
+        pizarron2.transform.rotation = Quaternion.Euler(0,90,0);
+        filereader.SetColor(0.9f, 0.9f, 0.9f);
         
         GameObject candelabro1 = CrearCandelabro();
         candelabro1.name = "candelabro1";
@@ -812,19 +838,47 @@ public class SceneManager : MonoBehaviour
         GameObject candelabro2 = CrearCandelabro();
         candelabro2.name = "candelabro2";
         candelabro2.transform.position = new Vector3(4, 2.65f, 6);
+    }
 
+    private void ColocarPuertas()
+    {
+        filereader.leer("puerta");
+        puerta1 = filereader.getObjeto();
+        puerta1.name = "Puerta1";
+        puerta1.transform.position = new Vector3(3.51f, 1f, -0.17f);
+        puerta1.transform.rotation = Quaternion.Euler(0,0,0);
+        filereader.SetColor(0.392f, 0.274f, 0f);
+
+        filereader.leer("puerta");
+        puerta2 = filereader.getObjeto();
+        puerta2.name = "Puerta2";
+        puerta2.transform.position = new Vector3(4.49f, 1f, -0.17f);
+        puerta2.transform.rotation = Quaternion.Euler(0,-180,0);
+        filereader.SetColor(0.392f, 0.274f, 0f);
+
+        filereader.leer("puerta");
+        puerta3 = filereader.getObjeto();
+        puerta3.name = "Puerta3";
+        puerta3.transform.position = new Vector3(12.51f, 1f, -0.17f);
+        puerta3.transform.rotation = Quaternion.Euler(0,0,0);
+        filereader.SetColor(0.392f, 0.274f, 0f);
+
+        filereader.leer("puerta");
+        puerta4 = filereader.getObjeto();
+        puerta4.name = "Puerta4";
+        puerta4.transform.position = new Vector3(13.49f, 1f, -0.17f);
+        puerta4.transform.rotation = Quaternion.Euler(0,-180,0);
+        filereader.SetColor(0.392f, 0.274f, 0f);
     }
 
     private GameObject CrearCandelabro()
     {
         GameObject padre = new GameObject();
 
-
         filereader.leer("candelabro");
         GameObject candelabro = filereader.getObjeto();
         candelabro.transform.SetParent(padre.transform, true);
         filereader.SetColor(0.1f, 0.1f, 0.1f);
-
 
         filereader.leer("vela");
         GameObject vela1 = filereader.getObjeto();
@@ -844,7 +898,6 @@ public class SceneManager : MonoBehaviour
         vela4.name = "vela4";
         vela4.transform.SetParent(candelabro.transform, true);
         
-        
         filereader.leer("llama");
         GameObject llama1 = filereader.getObjeto();
         llama1.name = "llama1";
@@ -863,36 +916,59 @@ public class SceneManager : MonoBehaviour
         llama4.name = "llama4";
         llama4.transform.SetParent(vela4.transform, true);
 
-
         candelabro.transform.localScale = new Vector3(0.04f, 0.04f, 0.04f);
-
 
         vela1.transform.localScale = new Vector3(4, 4, 4);
         vela1.transform.rotation = Quaternion.Euler(-90, 0, 0);
         vela1.transform.position = new Vector3(0, 0, 0.96f);
 
-
         vela2.transform.localScale = new Vector3(4, 4, 4);
         vela2.transform.rotation = Quaternion.Euler(-90, 0, 0);
         vela2.transform.position = new Vector3(0, 0, -0.96f);
-
 
         vela3.transform.localScale = new Vector3(4, 4, 4);
         vela3.transform.rotation = Quaternion.Euler(-90, 0, 0);
         vela3.transform.position = new Vector3(0.96f, 0, 0);
 
-
         vela4.transform.localScale = new Vector3(4, 4, 4);
         vela4.transform.rotation = Quaternion.Euler(-90, 0, 0);
         vela4.transform.position = new Vector3(-0.96f, 0, 0);   
-        
 
         llama1.transform.position = new Vector3(-0.01f, 0.2f, 0.95f);
         llama2.transform.position = new Vector3(-0.01f, 0.2f, -0.97f);
         llama3.transform.position = new Vector3(0.95f, 0.2f, -0.01f);
         llama4.transform.position = new Vector3(-0.97f, 0.2f, -0.01f);
-        
 
         return padre;
+    }
+
+    private void AbrirPuertas()
+    {
+        if (flagPuertas) //Abrir
+        {
+            puerta1.transform.rotation = Quaternion.Euler(0,-90,0);
+            puerta2.transform.rotation = Quaternion.Euler(0,270,0);
+            puerta3.transform.rotation = Quaternion.Euler(0,-90,0);
+            puerta4.transform.rotation = Quaternion.Euler(0,270,0);
+
+            puerta1.transform.position = new Vector3(3.02f, 1f, 0.375f);
+            puerta2.transform.position = new Vector3(4.975f, 1f, 0.375f);
+            puerta3.transform.position = new Vector3(12.025f, 1f, 0.375f);
+            puerta4.transform.position = new Vector3(13.975f, 1f, 0.375f); 
+        }
+        else //Cerrar
+        {
+            puerta1.transform.rotation = Quaternion.Euler(0,0,0);
+            puerta2.transform.rotation = Quaternion.Euler(0,-180,0);
+            puerta3.transform.rotation = Quaternion.Euler(0,0,0);
+            puerta4.transform.rotation = Quaternion.Euler(0,-180,0);
+
+            puerta1.transform.position = new Vector3(3.51f, 1f, -0.17f);
+            puerta2.transform.position = new Vector3(4.49f, 1f, -0.17f);
+            puerta3.transform.position = new Vector3(12.51f, 1f, -0.17f);
+            puerta4.transform.position = new Vector3(13.49f, 1f, -0.17f); 
+        }
+
+        flagPuertas = !flagPuertas;
     }
 }
